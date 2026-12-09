@@ -16,8 +16,9 @@ _docs/                  公開されない資料置き場
   PUBLISH.md            公開の手順と、公開後にやること
   blog-banner.html      Seesaa ブログのサイドバーに貼るバナー
 games/
+  clockwork-republic/   歯車の共和国 Clockwork Republic(注目作)
   goldie/               Goldie — 異世界を時価で叩いて買い占める
-  the-silent-press/     沈黙の輪転機 The Silent Press(注目作)
+  the-silent-press/     沈黙の輪転機 The Silent Press
   ponpon-stamper/       連打決裁 ポンポン・スタンパー Press & Pass(体験版)
   160cm/                布1枚で60cm水槽をサイドテーブルだと言い張るゲーム
   fish-match/           フィッシュマッチ

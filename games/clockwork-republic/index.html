@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>歯車の共和国 Clockwork Republic | 硬派な推理パズル | PAY</title>
+<meta name="description" content="大時計が、あなたの書いた法を一字一句そのとおりに執行する街。泥棒だけを捕まえる「完璧な一文」を書く、硬派な推理パズル。泥棒も法典を読んで手口を変えてくる。全8章36の事件、体験版はブラウザで無料。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="歯車の共和国 / Clockwork Republic">
+<meta property="og:description" content="泥棒だけを捕まえる一文を書け。泥棒も、あなたの法典を読んでいる。">
+<meta property="og:image" content="https://keisuke2k3-art.github.io/pay-games/games/clockwork-republic/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ART_HELPS_YOU">
+<link rel="canonical" href="https://keisuke2k3-art.github.io/pay-games/games/clockwork-republic/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%23c9a45c' stroke-width='10' stroke-dasharray='12 6'/><circle cx='50' cy='50' r='12' fill='%23c9a45c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../games.js"></script>
+<script src="../../site.js"></script>
+<style>
+/* 煤けた真鍮:煤の黒に真鍮の金、判定だけが赤。ヒーローは「法典の一文」と「住人帳」の見本 */
+:root {
+  --bg: #191e1c;        /* 煤 */
+  --surface: #222926;   /* 帳簿の地 */
+  --text: #ebe4d2;      /* 古紙の白 */
+  --sub: #9aa7a1;
+  --accent: #c9a45c;    /* 真鍮 */
+  --alarm: #e0604e;     /* 投獄 */
+  --ok: #7cc2a2;
+  --rule: #45514c;
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --pay-bg: var(--bg);
+  --pay-fg: var(--text);
+  --pay-line: color-mix(in srgb, var(--text) 18%, transparent);
+  --pay-accent: var(--accent);
+  --pay-bar-bg: color-mix(in srgb, var(--bg) 88%, transparent);
+  --pay-bar-fg: var(--text);
+  --pay-bar-bg-solid: var(--bg);
+}
+body { background: var(--bg); color: var(--text); font: 400 16px/1.85 "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+
+.hero {
+  max-width: 1160px; margin: 0 auto;
+  padding: calc(96px + env(safe-area-inset-top, 0px)) 20px 72px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center;
+}
+.eyebrow { font: 500 13px/1 var(--mono); letter-spacing: .14em; color: var(--accent); margin: 0 0 18px; }
+.hero h1 { margin: 0; font-size: clamp(36px, 5.2vw, 66px); line-height: 1.2; font-weight: 700; color: #ecd29a; }
+.hero h1 .en { display: block; font-size: .42em; letter-spacing: .06em; margin-top: 10px; color: var(--sub); font-weight: 500; }
+.hero .catch { margin: 26px 0 30px; font-size: clamp(17px, 1.9vw, 20px); max-width: 26em; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; gap: 10px; align-items: baseline; background: linear-gradient(#e0c07c, #b98f45); color: #1b1712; text-decoration: none;
+  font: 700 17px/1 var(--display); padding: 17px 26px; border-radius: 4px;
+}
+.btn small { font: 500 13px/1 var(--mono); opacity: .8; }
+.btn--buy { background: transparent; color: #ecd29a; box-shadow: inset 0 0 0 2px var(--accent); }
+.btn:hover { filter: brightness(1.12); }
+.btn:focus-visible { outline: 3px solid #ecd29a; outline-offset: 3px; }
+.note { font-size: 13px; color: var(--sub); margin: 12px 0 0; }
+
+/* 法典の見本(サイト用の演出。実際のゲームの事件とは別) */
+.codex { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 20px; position: relative; min-width: 0; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.codex .fh { display: flex; justify-content: space-between; gap: 8px; font: 500 12px/1.4 var(--mono); color: var(--sub); border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.art { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 6px; font-family: var(--display); color: var(--accent); }
+.chip { font: 500 14px/1 "Zen Kaku Gothic New", sans-serif; color: var(--text); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 9px 14px; cursor: pointer; min-height: 40px; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); color: #ecd29a; }
+.chip:focus-visible { outline: 2px solid #ecd29a; outline-offset: 2px; }
+.jail { font: 700 14px/1 "Zen Kaku Gothic New", sans-serif; color: var(--alarm); border: 1px solid var(--alarm); border-radius: 999px; padding: 9px 14px; }
+.codex table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+.codex th, .codex td { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: left; }
+.codex thead th { font-size: 12px; color: var(--sub); font-weight: 400; }
+.codex td.v { font-family: var(--mono); font-size: 13px; color: var(--sub); }
+.codex td.r { text-align: right; white-space: nowrap; font-weight: 700; }
+.r.caught { color: var(--alarm); }
+.r.safe { color: var(--sub); font-weight: 400; }
+.r.wrong { color: var(--alarm); }
+.who small { display: block; font-size: 11.5px; color: var(--sub); }
+.verdict { margin: 12px 0 0; font-size: 14px; min-height: 3.4em; }
+.verdict b { color: #ecd29a; }
+.seal[hidden] { display: none; }
+.seal { position: absolute; right: -16px; top: -40px; width: 104px; height: 104px; pointer-events: none; border: 3px double var(--accent); border-radius: 50%; color: #ecd29a;
+  display: grid; place-items: center; text-align: center; font: 700 14px/1.25 var(--display); transform: rotate(-10deg); background: color-mix(in srgb, var(--bg) 80%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .seal.pop { animation: pop .4s ease-out; } @keyframes pop { from { transform: rotate(-10deg) scale(1.5); opacity: 0; } } }
+
+section h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 24px; color: #ecd29a; }
+section h2 small { display: block; font: 500 12px/1 var(--mono); letter-spacing: .16em; color: var(--accent); margin-bottom: 10px; }
+.block { padding: 0 0 88px; }
+.about p { max-width: 36em; margin: 0 0 16px; font-size: 17px; }
+.film { display: block; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; border: 1px solid var(--rule); margin-top: 28px; }
+.feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 1px solid var(--accent); }
+.feat li { padding: 22px 22px 22px 0; border-bottom: 1px solid var(--rule); }
+.feat h3 { margin: 0 0 6px; font-size: 19px; color: #ecd29a; }
+.feat p { margin: 0; color: var(--sub); }
+.shots .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.shots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); background: var(--surface); }
+.spec .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+dt, dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--pay-line); }
+dt { color: var(--accent); padding-right: 24px; }
+.embed iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; }
+.embed p { font-size: 14px; color: var(--sub); }
+
+@media (max-width: 860px) {
+  .hero, .spec .row { grid-template-columns: 1fr; }
+  .seal { right: -4px; top: -56px; width: 92px; height: 92px; }
+  .hero { gap: 40px; }
+}
+</style>
+</head>
+<body data-game="clockwork-republic">
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">A HARDCORE DEDUCTION PUZZLE · 36 CASES</p>
+      <h1><span lang="ja">歯車の共和国</span><span lang="en">Clockwork Republic</span><span class="en" lang="ja">Clockwork Republic</span><span class="en" lang="en">歯車の共和国</span></h1>
+      <p class="catch"><span lang="ja">大時計は、あなたの書いた法を一字一句そのとおりに執行する。泥棒だけを捕まえる「完璧な一文」を書け。泥棒も、あなたの法典を読んでいる。</span><span lang="en">The Great Clock enforces your law word for word. Write the one perfect sentence that catches only the thief. The thief is reading your codex too.</span></p>
+      <div class="btns" data-meta-below>
+        <a class="btn" href="https://pay-k.itch.io/clockwork-republic"><span lang="ja">無料体験版を遊ぶ</span><span lang="en">Play the free demo</span></a>
+        <a class="btn btn--buy" href="https://pay-k.itch.io/clockwork-republic/purchase"><span lang="ja">製品版を買う</span><span lang="en">Buy the full game</span><small>$4.99</small></a>
+      </div>
+      <p class="note"><span lang="ja">体験版=第1章と第2〜3章から3話をブラウザで(PC・スマホ)。製品版=全8章、ダウンロード版、PCのブラウザ向け。</span><span lang="en">Demo: Chapter 1 and three more cases in your browser (PC or phone). Full game: all 8 chapters, a download for desktop browsers.</span></p>
+    </div>
+
+    <div class="codex" aria-label="法典の見本">
+      <div class="fh"><span><span lang="ja">見本の事件 ・ 倉庫の小麦</span><span lang="en">Sample case · Warehouse grain</span></span><span><span lang="ja">0時の鐘</span><span lang="en">Midnight bell</span></span></div>
+      <div class="art"><span lang="ja">第1条 もし</span><span lang="en">Article 1 IF</span><span id="chips"></span><span lang="ja">なら</span><span lang="en">THEN</span><span class="jail"><span lang="ja">投獄</span><span lang="en">Jail</span></span></div>
+      <table>
+        <thead><tr><th><span lang="ja">住人</span><span lang="en">Resident</span></th><th><span lang="ja">0時の様子</span><span lang="en">At midnight</span></th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <div class="seal" id="seal" hidden><span lang="ja">完璧な<br>一文</span><span lang="en">The Perfect<br>Article</span></div>
+    </div>
+  </section>
+
+  <section class="block about">
+    <div class="wrap">
+      <h2><small>OVERVIEW</small><span lang="ja">ゲーム概要</span><span lang="en">Overview</span></h2>
+      <p><span lang="ja">共和国は王を追い出し、「人が人を裁かない」と誓った。だから裁くのは大時計だ。鐘が鳴るたび、大時計はあなたの法典を読み、書かれたとおりに執行する。それ以上でも、それ以下でもなく。</span><span lang="en">The Republic drove out its king and swore that no person would judge another again. So the Great Clock judges instead. At every bell it reads your Codex and enforces it as written. Nothing more, nothing less.</span></p>
+      <p><span lang="ja">あなたは新任の最高法務官。倉庫の小麦が毎晩消えていく。住人帳には、鐘ごとに誰がどこにいて、あなたの法がその人に何をするかが出る。条件をひとつ締め、条文をひとつ足し、泥棒だけを捕まえる一文を探す。</span><span lang="en">You are the new High Magistrate, and grain vanishes from the warehouse every night. The Resident Ledger shows where everyone is at every bell and what your law does to them. Tighten a condition, add an article, and look for the sentence that catches only the thief.</span></p>
+      <iframe class="film" src="https://www.youtube-nocookie.com/embed/iYv7hz6jxRo" title="Clockwork Republic trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="block feat">
+    <div class="wrap">
+      <h2><small>FEATURES</small><span lang="ja">ゲームの特徴</span><span lang="en">Features</span></h2>
+      <ul>
+        <li><h3><span lang="ja">法を「一文」で書く</span><span lang="en">Write the law as a sentence</span></h3><p><span lang="ja">「もし 夜に外 かつ 無職 なら 投獄」。条文を組み、鐘ごとの判定を住人帳で確かめる。</span><span lang="en"><i>IF out at night AND jobless THEN jail.</i> Build articles and check each bell's verdict in the ledger.</span></p></li>
+        <li><h3><span lang="ja">泥棒も法典を読む</span><span lang="en">The thief reads it too</span></h3><p><span lang="ja">第2章から、泥棒は法典を読んで手口を変える。小銭を詰めたポケット、偽の勤め先、夜警に見せかけるランタン。</span><span lang="en">From Chapter 2, thieves read your codex and switch tricks: padded pockets, fake jobs, a watchman's lantern.</span></p></li>
+        <li><h3><span lang="ja">つけは罪のない人が払う</span><span lang="en">Innocents pay for loose words</span></h3><p><span lang="ja">配給所の列に並ぶ空腹の女を投獄すれば、街は覚えている。法が与えた傷で結末が変わる。</span><span lang="en">Jail a hungry woman in the soup-kitchen queue and the city remembers. The ending follows the harm you did.</span></p></li>
+        <li><h3><span lang="ja">解決・名法・看破</span><span lang="en">Solved, Elegant, Foresight</span></h3><p><span lang="ja">歯車を最も少なく、手口を変える泥棒に一度も破られずに。3つの印がそろうと「完璧な一文」。</span><span lang="en">Use the fewest gears and never get beaten by a trick-switching thief. All three seals earn the Perfect Article.</span></p></li>
+        <li><h3><span lang="ja">全8章・36の事件</span><span lang="en">8 chapters, 36 cases</span></h3><p><span lang="ja">烙印、鐘のすき間、祭りの夜、配給所の容疑者、東の門、そして煤の王。</span><span lang="en">Brands, gaps between bells, festival nights, suspects in the queue, the East Gate, and the Soot King.</span></p></li>
+        <li><h3><span lang="ja">物語は小出しに</span><span lang="en">A story in small pieces</span></h3><p><span lang="ja">オープニングとエンディング、事件ごとの「夜明け」、朝刊の片隅、住人15人の人物録。詰まったらヒントもある。</span><span lang="en">An opening and ending, a dawn scene after each case, the morning Gazette, a Who's Who of 15 residents. Hints when you're stuck.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block shots">
+    <div class="wrap">
+      <h2><small>SCREENSHOTS</small><span lang="ja">スクリーンショット</span><span lang="en">Screenshots</span></h2>
+      <div class="row">
+        <img src="img/en-3-codex.jpg" alt="法典と住人帳の画面" loading="lazy" width="1280" height="720">
+        <img src="img/en-4-thief.jpg" alt="泥棒が法典を読んで手口を変える場面" loading="lazy" width="1280" height="720">
+        <img src="img/en-5-perfect.jpg" alt="3つの印と完璧な一文" loading="lazy" width="1280" height="720">
+        <img src="img/en-2-oath.jpg" alt="オープニング:王を追い出した誓い" loading="lazy" width="1280" height="720">
+      </div>
+    </div>
+  </section>
+
+  <section class="block spec">
+    <div class="wrap row">
+      <div>
+        <h2><small>INFO</small><span lang="ja">作品情報</span><span lang="en">Game info</span></h2>
+        <dl>
+          <dt><span lang="ja">ジャンル</span><span lang="en">Genre</span></dt><dd><span lang="ja">硬派な推理パズル</span><span lang="en">Hardcore deduction puzzle</span></dd>
+          <dt><span lang="ja">操作</span><span lang="en">Controls</span></dt><dd><span lang="ja">マウス・タッチ</span><span lang="en">Mouse, touch</span></dd>
+          <dt><span lang="ja">プレイ環境</span><span lang="en">Platform</span></dt><dd><span lang="ja">体験版=ブラウザ(PC・スマホ)/製品版=ダウンロード、PCのブラウザ(Windows・Mac・Linux)</span><span lang="en">Demo: browser (PC or phone) / Full: download for desktop browsers (Windows, Mac, Linux)</span></dd>
+          <dt><span lang="ja">価格</span><span lang="en">Price</span></dt><dd><span lang="ja">体験版 無料 / 製品版 $4.99</span><span lang="en">Free demo / Full game $4.99</span></dd>
+          <dt><span lang="ja">言語</span><span lang="en">Languages</span></dt><dd>日本語 / English</dd>
+          <dt><span lang="ja">公開日</span><span lang="en">Released</span></dt><dd>2026.12.09</dd>
+          <dt><span lang="ja">生成AI</span><span lang="en">Generative AI</span></dt><dd><span lang="ja">プログラムと文章は生成AI(Claude)で作成。肖像・情景画と音楽は Google Gemini。効果音はプログラム</span><span lang="en">Code and text written with generative AI (Claude). Portraits, scenes and music by Google Gemini. Sound effects synthesized in code</span></dd>
+          <dt><span lang="ja">制作</span><span lang="en">Made by</span></dt><dd>PAY <small>(AI Assisted)</small></dd>
+        </dl>
+      </div>
+      <div class="embed">
+        <h2><small>PLAY</small><span lang="ja">今すぐ遊ぶ</span><span lang="en">Play now</span></h2>
+        <iframe src="https://itch.io/embed/5560134?linkback=true&amp;dark=true" title="itch.io" loading="lazy"></iframe>
+        <p><span lang="ja">体験版は itch.io のブラウザで無料で遊べます。</span><span lang="en">The demo is free to play in your browser on itch.io.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+/* サイト用の演出:条件を選ぶと、見本の住人帳で誰が投獄されるかが変わる。ゲームの実際の事件とは別の見本 */
+(function () {
+  var C = [
+    { id: "out", ja: "夜に外", en: "Out at night" },
+    { id: "jobless", ja: "無職", en: "Jobless" },
+    { id: "poor", ja: "所持金<10", en: "Cash < 10" },
+    { id: "wh", ja: "倉庫の前", en: "At warehouse" }
+  ];
+  var P = [
+    { ja: "ジャック", en: "Jack", rja: "泥棒・無職", ren: "Thief · jobless", thief: true, out: 1, jobless: 1, poor: 0, wh: 1,
+      vja: "倉庫の前・小銭を詰めて30", ven: "At warehouse · padded to 30" },
+    { ja: "エド", en: "Ed", rja: "工員", ren: "Worker", out: 1, jobless: 0, poor: 0, wh: 1, vja: "帰り道に倉庫の前・25", ven: "Walking past the warehouse · 25" },
+    { ja: "ハリエット", en: "Harriet", rja: "無職", ren: "Jobless", out: 1, jobless: 1, poor: 0, wh: 0, vja: "眠れず散歩・22", ven: "Out walking, can't sleep · 22" },
+    { ja: "ポリー", en: "Polly", rja: "無職", ren: "Jobless", out: 0, jobless: 1, poor: 1, wh: 0, vja: "家で内職・5", ven: "Sewing at home · 5" }
+  ];
+  var on = { out: true, poor: true };
+  var chips = document.getElementById("chips"), tb = document.getElementById("rows"), seal = document.getElementById("seal"), vd = document.getElementById("verdict");
+  function bi(ja, en) { return '<span lang="ja">' + ja + '</span><span lang="en">' + en + "</span>"; }
+  function draw() {
+    chips.innerHTML = "";
+    C.forEach(function (c) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", on[c.id] ? "true" : "false");
+      b.innerHTML = bi(c.ja, c.en);
+      b.addEventListener("click", function () { on[c.id] = !on[c.id]; draw(); });
+      chips.appendChild(b);
+    });
+    var conds = C.filter(function (c) { return on[c.id]; }), caughtThief = false, hurt = 0;
+    tb.innerHTML = "";
+    P.forEach(function (p) {
+      var hit = conds.length > 0 && conds.every(function (c) { return p[c.id]; });
+      if (hit && p.thief) caughtThief = true; if (hit && !p.thief) hurt++;
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td class="who">' + bi(p.ja, p.en) + "<small>" + bi(p.rja, p.ren) + '</small></td><td class="v">' + bi(p.vja, p.ven) + '</td><td class="r ' + (hit ? (p.thief ? "caught" : "wrong") : "safe") + '">' + (hit ? bi("投獄", "Jailed") : bi("無事", "Free")) + "</td>";
+      tb.appendChild(tr);
+    });
+    var perfect = caughtThief && !hurt && conds.length <= 2, was = seal.hidden;
+    seal.hidden = !perfect;
+    if (was && !seal.hidden) { seal.classList.remove("pop"); void seal.offsetWidth; seal.classList.add("pop"); }
+    vd.innerHTML = !conds.length ? bi("条件のない法は、誰も裁かない。", "A law with no conditions judges no one.")
+      : caughtThief && !hurt ? bi("<b>泥棒だけを捕まえた。</b>" + (perfect ? "歯車も最小。" : "もっと短く書けるかも。"), "<b>Only the thief was caught.</b>" + (perfect ? " With the fewest gears." : " Could it be shorter?"))
+      : caughtThief ? bi("泥棒は捕まえたが、罪のない人が " + hurt + " 人巻き込まれた。", "The thief is caught, but " + hurt + " innocent " + (hurt > 1 ? "people were" : "person was") + " jailed too.")
+      : on.poor ? bi("泥棒はあなたの法典を読み、ポケットに小銭を詰めてきた。", "The thief read your codex and padded his pockets with coins.")
+      : bi("泥棒は今夜も小麦を運び出した。", "The thief walked off with the grain again.");
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -14,6 +14,45 @@
    ========================================================= */
 window.PAY_GAMES = [
   {
+    slug: "clockwork-republic",
+    short: { ja: "歯車の共和国", en: "Clockwork Republic" },
+    fx: "gold",
+    itch: "https://pay-k.itch.io/clockwork-republic",
+    buy: "https://pay-k.itch.io/clockwork-republic/purchase",
+    itchId: 5560134,
+    released: "2026-12-09",
+    status: { ja: "公開中", en: "Released" },
+    title: { ja: "歯車の共和国(Clockwork Republic)", en: "Clockwork Republic" },
+    tagline: {
+      ja: "大時計は、あなたの法を一字一句そのとおりに執行する。泥棒だけを捕まえる一文を書け。",
+      en: "The Great Clock enforces your law word for word. Write the one sentence that catches only the thief."
+    },
+    genre: { ja: "硬派な推理パズル", en: "Hardcore deduction puzzle" },
+    price: { ja: "体験版 無料 / 製品版 $4.99", en: "Free demo / Full game $4.99" },
+    cover: "https://keisuke2k3-art.github.io/pay-games/games/clockwork-republic/img/cover.png",
+    accent: "#C9A45C",
+    crop: [.5, .3, .62],
+    featured: {
+      bar: { ja: "硬派な推理パズル", en: "Hardcore deduction puzzle" },
+      priceShort: { ja: "$4.99", en: "$4.99" },
+      label: { ja: "新作", en: "New release" },
+      masthead: "Clockwork Republic",
+      sub: "歯車の共和国",
+      points: [
+        { ja: "全8章・36の事件", en: "8 chapters, 36 cases" },
+        { ja: "泥棒も法典を読む", en: "The thief reads your laws" },
+        { ja: "日本語 / English", en: "English / Japanese" }
+      ],
+      play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
+      playNote: { ja: "ブラウザ・ダウンロード不要", en: "Plays in your browser, no download" },
+      demo: { ja: "体験版は第1章と第2〜3章から3話。製品版は全8章・36の事件。", en: "The demo covers Chapter 1 and three cases from Chapters 2–3. The full game has 8 chapters and 36 cases." },
+      shots: [
+        { src: "https://keisuke2k3-art.github.io/pay-games/games/clockwork-republic/img/en-3-codex.jpg", cap: { ja: "法典を書き、住人帳で確かめる", en: "Write the codex, check the ledger" } },
+        { src: "https://keisuke2k3-art.github.io/pay-games/games/clockwork-republic/img/en-4-thief.jpg", cap: { ja: "泥棒は法典を読んで手口を変える", en: "The thief reads your codex" } }
+      ]
+    }
+  },
+  {
     slug: "cycle",                                   // 公式サイトの中で遊ぶ無料の試作(itch には出していない)
     short: { ja: "水を立ち上げる", en: "Cycling the Tank" },
     itch: "https://keisuke2k3-art.github.io/pay-games/games/cycle/?src=site",   // 遊ぶボタンの先(サイト内)
@@ -98,6 +137,8 @@ window.PAY_GAMES = [
     short: { ja: "沈黙の輪転機", en: "The Silent Press" },   // 泡の下に出す短い名前
     itch: "https://pay-k.itch.io/the-silent-press",
     buy: "https://pay-k.itch.io/the-silent-press/purchase",   // 購入ページ(有料作品のみ)
+    priceShort: { ja: "$4.99", en: "$4.99" },
+    play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
     itchId: 5177559,
     sale: {                                   // 期間中だけ価格の表示が変わる(下の「期間限定のセール表示」)。itch のセールの日程と必ず合わせる
       from: "2026-11-27T17:00:00+09:00", to: "2026-12-03T03:00:00+09:00",   // Creator Day & Black Friday 2026(itch 公式の日程)
@@ -118,25 +159,7 @@ window.PAY_GAMES = [
     accent: "#9E2B25",
     crop: [.5, .52, .8],
     fx: "press",                             // トップの泡のアイコンに使う部分 [中心x, 中心y, 大きさ](カバー画像に対する割合)
-    featured: {
-      bar: { ja: "体験版は無料", en: "Free demo" },   // 上部バーの NEW の後ろに出る一言
-      priceShort: { ja: "$4.99", en: "$4.99" },
-      label: { ja: "新作", en: "New release" },
-      masthead: "The Silent Press",               // 注目枠の大きな題字
-      sub: "沈黙の輪転機",
-      points: [
-        { ja: "全10章・結末31種", en: "10 chapters, 31 endings" },
-        { ja: "一周 約1時間", en: "About 1 hour per run" },
-        { ja: "日本語 / English", en: "English / Japanese" }
-      ],
-      play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
-      playNote: { ja: "ブラウザ・ダウンロード不要", en: "Plays in your browser, no download" },   // 体験版ボタンの下の小さな一言
-      demo: { ja: "体験版はチュートリアルと序章。製品版は全10章・結末31種。", en: "The demo covers the tutorial and prologue. The full game has 10 chapters and 31 endings." },
-      shots: [                                          // プレイ画面(作品カードと一覧に小さく出る)
-        { src: "https://img.itch.zone/aW1hZ2UvNTE3NzU1OS8zMTAwNzAwMS5wbmc=/original/Kwtfjd.png", cap: { ja: "机の上で、明日の一面を組む", en: "Laying out tomorrow's front page" } },
-        { src: "https://img.itch.zone/aW1hZ2UvNTE3NzU1OS8zMTAwNzAwMy5wbmc=/original/SmZqx6.png", cap: { ja: "刷り上がった朝刊", en: "The morning edition" } }
-      ]
-    }
+    tags: [{ ja: "体験版は無料", en: "Free demo" }, { ja: "全10章・結末31種", en: "10 chapters, 31 endings" }, { ja: "日本語 / English", en: "English / Japanese" }]
   },
   {
     slug: "ponpon-stamper",
