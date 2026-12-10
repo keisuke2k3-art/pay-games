@@ -53,6 +53,29 @@ window.PAY_GAMES = [
     }
   },
   {
+    slug: "sink-or-swindle",
+    short: { ja: "沈めて儲けろ", en: "Sink or Swindle" },
+    fx: "gold",
+    itch: "https://pay-k.itch.io/sink-or-swindle",
+    buy: "https://pay-k.itch.io/sink-or-swindle/purchase",
+    priceShort: { ja: "$2.99", en: "$2.99" },
+    play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
+    itchId: 5529578,
+    released: "2026-12-06",
+    status: { ja: "製品版 販売中", en: "Full game on sale" },
+    title: { ja: "保険金チェス 沈めて儲けろ(Sink or Swindle)", en: "Sink or Swindle" },
+    tagline: {
+      ja: "沈まないボロ船に保険を掛け、海賊に正しく沈めてもらう。負けて勝つチェスパズル。",
+      en: "Insure your old ships, then let the pirates sink them. Properly."
+    },
+    genre: { ja: "負けて勝つチェスパズル", en: "Lose-to-win chess puzzle" },
+    cover: "https://img.itch.zone/aW1nLzMzMzczNDE3LnBuZw==/original/u9kBSs.png",
+    accent: "#7a2a1d",
+    price: { ja: "体験版 無料 / 製品版 $2.99", en: "Free demo / Full game $2.99" },
+    tags: [{ ja: "全6章・36面", en: "6 chapters, 36 boards" }, { ja: "チェス未経験でも", en: "No chess needed" }, { ja: "時間制限なし", en: "No timers" }],
+    crop: [.5, .45, .9]
+  },
+  {
     slug: "cycle",                                   // 公式サイトの中で遊ぶ無料の試作(itch には出していない)
     short: { ja: "水を立ち上げる", en: "Cycling the Tank" },
     itch: "https://keisuke2k3-art.github.io/pay-games/games/cycle/?src=site",   // 遊ぶボタンの先(サイト内)

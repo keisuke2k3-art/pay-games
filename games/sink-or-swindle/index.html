@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>保険金チェス 沈めて儲けろ Sink or Swindle | 負けて勝つチェスパズル | PAY</title>
+<meta name="description" content="19世紀ロンドン。沈まないボロ船に保険を掛け、海賊に「正しく」沈めてもらう、負けて勝つチェスパズル。海賊は印刷された掟どおりに指すので、返し手はすべて読める。6章36面・結末3つ、チェス未経験でも遊べる。第1章は無料の体験版。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="保険金チェス 沈めて儲けろ / Sink or Swindle">
+<meta property="og:description" content="船に保険を掛け、海賊に沈めてもらう。負けて勝つチェスパズル。">
+<meta property="og:image" content="https://img.itch.zone/aW1nLzMzMzczNDE3LnBuZw==/original/u9kBSs.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://keisuke2k3-art.github.io/pay-games/games/sink-or-swindle/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%237a2a1d' stroke-width='10'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%237a2a1d' font-family='serif'>£</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../games.js"></script>
+<script src="../../site.js"></script>
+<style>
+/* 保険組合の帳場:煤けた生成りの証書紙に、褐色のインクと深紅の割印 */
+:root {
+  --bg: #e9e0cc;        /* 証書紙 */
+  --surface: #f4eddc;
+  --text: #241c14;      /* 褐色のインク */
+  --sub: #5e5040;
+  --accent: #7a2a1d;    /* 割印の深紅 */
+  --rule: #b6a684;
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --pay-bg: var(--bg);
+  --pay-fg: var(--text);
+  --pay-line: color-mix(in srgb, var(--text) 22%, transparent);
+  --pay-accent: var(--accent);
+  --pay-bar-bg: color-mix(in srgb, var(--bg) 88%, transparent);
+  --pay-bar-fg: var(--text);
+  --pay-bar-bg-solid: var(--bg);
+}
+body { background: var(--bg); color: var(--text); font: 400 16px/1.85 "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+
+.hero {
+  max-width: 1160px; margin: 0 auto;
+  padding: calc(96px + env(safe-area-inset-top, 0px)) 20px 72px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center;
+}
+.eyebrow { font: 500 13px/1 var(--mono); letter-spacing: .14em; color: var(--sub); margin: 0 0 18px; }
+.hero h1 { margin: 0; font-size: clamp(34px, 5vw, 62px); line-height: 1.2; font-weight: 700; }
+.hero h1 .sub { display: block; font-size: .42em; letter-spacing: .04em; margin-top: 10px; color: var(--sub); font-weight: 500; }
+.hero .catch { margin: 26px 0 30px; font-size: clamp(17px, 1.9vw, 20px); max-width: 26em; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; gap: 10px; align-items: baseline; background: var(--text); color: var(--surface); text-decoration: none;
+  font: 700 17px/1 var(--display); padding: 17px 26px; border-radius: 3px;
+}
+.btn small { font: 500 13px/1 var(--mono); opacity: .8; }
+.btn--buy { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
+.btn:hover { filter: brightness(1.15); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.note { font-size: 13px; color: var(--sub); margin: 12px 0 0; }
+
+/* 保険証書の見本(サイト用。支払いの決まりだけを書く) */
+.deed { background: var(--surface); border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -7px; padding: 26px 26px 24px; position: relative; box-shadow: 6px 6px 0 color-mix(in srgb, var(--text) 12%, transparent); min-width: 0; }
+.deed .dh { text-align: center; font: 700 15px/1.4 var(--display); letter-spacing: .12em; border-bottom: 2px solid var(--text); padding-bottom: 10px; margin: 0 0 6px; }
+.deed .dh small { display: block; font: 500 11px/1.6 var(--mono); letter-spacing: .16em; color: var(--sub); }
+.deed table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.deed td { padding: 11px 4px; border-bottom: 1px dotted var(--rule); vertical-align: baseline; }
+.deed td:last-child { text-align: right; font: 500 16px/1 var(--mono); white-space: nowrap; padding-left: 12px; }
+.deed td small { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
+.deed .foot { font-size: 12px; color: var(--sub); margin: 12px 0 0; }
+.seal { position: absolute; right: -14px; top: -40px; width: 92px; height: 92px; pointer-events: none; border: 4px double var(--accent); border-radius: 50%; color: var(--accent);
+  display: grid; place-items: center; text-align: center; font: 700 14px/1.2 var(--display); transform: rotate(-12deg); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+
+section h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 24px; }
+section h2 small { display: block; font: 500 12px/1 var(--mono); letter-spacing: .16em; color: var(--sub); margin-bottom: 10px; }
+.block { padding: 0 0 88px; }
+.about p { max-width: 36em; margin: 0 0 16px; font-size: 17px; }
+.feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 2px solid var(--text); }
+.feat li { padding: 22px 22px 22px 0; border-bottom: 1px solid var(--rule); }
+.feat h3 { margin: 0 0 6px; font-size: 19px; }
+.feat p { margin: 0; color: var(--sub); }
+.shots .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--rule); background: var(--surface); }
+.spec .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+dt, dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--pay-line); }
+dt { color: var(--accent); padding-right: 24px; }
+.embed iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; }
+.embed p { font-size: 14px; color: var(--sub); }
+.video { margin-top: 28px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+
+@media (max-width: 860px) {
+  .hero, .spec .row { grid-template-columns: 1fr; }
+  .seal { right: -4px; top: -58px; }
+  .hero { gap: 52px; }
+}
+</style>
+<script type="application/ld+json" id="ld-game">{"@context":"https://schema.org","@type":"VideoGame","name":"保険金チェス 沈めて儲けろ(Sink or Swindle)","alternateName":"Sink or Swindle","url":"https://keisuke2k3-art.github.io/pay-games/games/sink-or-swindle/","description":"19世紀ロンドン。沈まないボロ船に保険を掛け、海賊に「正しく」沈めてもらう、負けて勝つチェスパズル。海賊は印刷された掟どおりに指すので、返し手はすべて読める。6章36面・結末3つ、チェス未経験でも遊べる。第1章は無料の体験版。","image":"https://img.itch.zone/aW1nLzMzMzczNDE3LnBuZw==/original/u9kBSs.png","genre":["負けて勝つチェスパズル","Lose-to-win chess puzzle"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any (web browser)","datePublished":"2026-12-06","author":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"publisher":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free demo","price":"0","priceCurrency":"USD","url":"https://keisuke2k3-art.github.io/pay-games/games/sink-or-swindle/"},{"@type":"Offer","name":"Full version","price":"2.99","priceCurrency":"USD","url":"https://pay-k.itch.io/sink-or-swindle/purchase"}],"sameAs":["https://pay-k.itch.io/sink-or-swindle"]}</script>
+</head>
+<body data-game="sink-or-swindle">
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">LONDON, 19TH CENTURY · 36 BOARDS</p>
+      <h1><span lang="ja">保険金チェス<br>沈めて儲けろ</span><span lang="en">Sink or Swindle</span><span class="sub" lang="ja">Sink or Swindle</span><span class="sub" lang="en">An insurance fraud chess puzzle</span></h1>
+      <p class="catch"><span lang="ja">父の遺した沈まないボロ船に保険を掛け、海賊に沈めてもらえ。それも、正しく。負けて勝つチェスパズル。</span><span lang="en">Insure your late father's old ships, then let the pirates sink them. Properly. A chess puzzle you win by losing.</span></p>
+      <div class="btns" data-meta-below>
+        <a class="btn" href="https://pay-k.itch.io/sink-or-swindle"><span lang="ja">無料体験版を遊ぶ</span><span lang="en">Play the free demo</span></a>
+        <a class="btn btn--buy" href="https://pay-k.itch.io/sink-or-swindle/purchase"><span lang="ja">製品版を買う</span><span lang="en">Buy the full game</span><small>$2.99</small></a>
+      </div>
+      <p class="note"><span lang="ja">体験版=第1章(6面)をブラウザで(PC・スマホ)。製品版=ダウンロード版、PCのブラウザ向け。</span><span lang="en">Demo: Chapter 1 (6 boards) in your browser, PC or phone. Full game: a download for desktop browsers.</span></p>
+    </div>
+
+    <div class="deed">
+      <p class="dh"><span lang="ja">アンカー通り保険組合 ・ 支払いの決まり</span><span lang="en">Anchor Street Insurance Society · Payouts</span><small>POLICY No. 1837</small></p>
+      <table>
+        <tr><td><span lang="ja">守りのないまま沈んだ船</span><span lang="en">Lost with no guard</span><small><span lang="ja">ただの事故。組合は払わない</span><span lang="en">Just an accident. No payout</span></small></td><td>×0</td></tr>
+        <tr><td><span lang="ja">海賊に奪われ、沈められた船</span><span lang="en">Seized and sunk by pirates</span><small><span lang="ja">全額を支払う</span><span lang="en">Paid in full</span></small></td><td>×1</td></tr>
+        <tr><td><span lang="ja">代表船の盾になって沈んだ船</span><span lang="en">Sank shielding the flagship</span><small><span lang="ja">殉職として倍額</span><span lang="en">A noble loss, paid double</span></small></td><td>×2</td></tr>
+        <tr><td><span lang="ja">2隻を同時に狙われて取られた船</span><span lang="en">Taken in a pincer on two ships</span><small><span lang="ja">挟撃として倍額</span><span lang="en">The pincer pays double too</span></small></td><td>×2</td></tr>
+      </table>
+      <p class="foot"><span lang="ja">出来すぎた「悲劇」は、組合の疑惑として記録されます。</span><span lang="en">Tragedies that go too well are noted as suspicion.</span></p>
+      <div class="seal"><span lang="ja">査定<br>済</span><span lang="en">PAID</span></div>
+    </div>
+  </section>
+
+  <section class="block about">
+    <div class="wrap">
+      <h2><small>OVERVIEW</small><span lang="ja">ゲーム概要</span><span lang="en">Overview</span></h2>
+      <p><span lang="ja">19世紀ロンドン。父が遺したのは海運会社と山のような借金、そして沈まないボロ船。アンカー通り保険組合は、海賊に奪われ沈められた船に保険金を全額払う。ならば、海賊に沈めてもらえばいい。</span><span lang="en">London, 19th century. Your late father left you a shipping company, a mountain of debt, and old ships that refuse to sink. The Anchor Street Insurance Society pays in full for any ship seized and sunk by pirates. So let the pirates sink them.</span></p>
+      <p><span lang="ja">船はチェスの駒と同じように動き、海賊は印刷された「掟」のとおりに指します。掟を読めば、返し手はすべて分かる。どの船を、どの順で、どう失うか。決行の前に「見立て」で海賊の返し手を確かめられます。</span><span lang="en">Ships move like chess pieces, and the pirates follow a fixed, printed Code. Read it, and you can predict every reply. Choose which ships to lose, in what order, and how. Before you commit, the forecast shows exactly how the pirates will answer.</span></p>
+    </div>
+  </section>
+
+  <section class="block feat">
+    <div class="wrap">
+      <h2><small>FEATURES</small><span lang="ja">ゲームの特徴</span><span lang="en">Features</span></h2>
+      <ul>
+        <li><h3><span lang="ja">掟どおりに指す海賊</span><span lang="en">Pirates who follow a Code</span></h3><p><span lang="ja">運の要素はありません。相手の手はすべて読めるので、考えた分だけ稼げる。</span><span lang="en">No luck involved. Every reply can be read, so careful thinking pays.</span></p></li>
+        <li><h3><span lang="ja">6章、6つの海賊団</span><span lang="en">Six chapters, six crews</span></h3><p><span lang="ja">強欲な略奪団、冷徹な封鎖艦隊、狂乱の私掠船、執念深い報復団、目の前しか見ない荒くれ団、遠巻きの一味。掟がそれぞれ違う。</span><span lang="en">The Greedy Raiders, the Cold Blockade Fleet, the Frenzied Privateers, the Vengeful Avengers, the Short-Sighted Rowdies and the Far Gang. Each has its own Code.</span></p></li>
+        <li><h3><span lang="ja">36面と3つの結末</span><span lang="en">36 boards, 3 endings</span></h3><p><span lang="ja">出来すぎた悲劇は組合の疑惑になる。36面を終えたときの疑惑の合計で、結末が分かれる。</span><span lang="en">Every tragedy that goes too well raises suspicion. Your total after 36 boards decides the ending.</span></p></li>
+        <li><h3><span lang="ja">チェスを知らなくても</span><span lang="en">No chess needed</span></h3><p><span lang="ja">身分は3つ:見習い(チェス未経験)、船主(駒の動きが分かる)、悪徳社主(戦術が分かる)。練習航海で、3手で考え方が分かる。</span><span lang="en">Three ranks: Apprentice (never played chess), Shipowner (knows the moves), Crooked Magnate (knows tactics). A short practice voyage teaches the idea in three moves.</span></p></li>
+        <li><h3><span lang="ja">時間制限なし</span><span lang="en">No timers</span></h3><p><span lang="ja">じっくり考えるゲームです。進み具合はブラウザに保存されます。</span><span lang="en">Calm and thinking-paced. Progress is saved in your browser.</span></p></li>
+        <li><h3>日本語 / English</h3><p><span lang="ja">英語と日本語に対応しています。</span><span lang="en">Plays in English and Japanese.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block shots">
+    <div class="wrap">
+      <h2><small>SCREENSHOTS</small><span lang="ja">スクリーンショット</span><span lang="en">Screenshots</span></h2>
+      <div class="row">
+        <img src="https://img.itch.zone/aW1hZ2UvNTUyOTU3OC8zMzM3MzQzMy5wbmc=/original/Zmo9za.png" alt="タイトル画面" loading="lazy">
+        <img src="https://img.itch.zone/aW1hZ2UvNTUyOTU3OC8zMzM3MzQzNS5wbmc=/original/0RfouA.png" alt="盤面と海賊の掟" loading="lazy">
+        <img src="https://img.itch.zone/aW1hZ2UvNTUyOTU3OC8zMzM3MzQzNi5wbmc=/original/MboNO6.png" alt="見立てで海賊の返し手を確かめる" loading="lazy">
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/WyHvcstyq44" title="Sink or Swindle trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="block spec">
+    <div class="wrap row">
+      <div>
+        <h2><small>INFO</small><span lang="ja">作品情報</span><span lang="en">Game info</span></h2>
+        <dl>
+          <dt><span lang="ja">ジャンル</span><span lang="en">Genre</span></dt><dd><span lang="ja">負けて勝つチェスパズル</span><span lang="en">Lose-to-win chess puzzle</span></dd>
+          <dt><span lang="ja">操作</span><span lang="en">Controls</span></dt><dd><span lang="ja">マウス・タッチ</span><span lang="en">Mouse, touch</span></dd>
+          <dt><span lang="ja">プレイ環境</span><span lang="en">Platform</span></dt><dd><span lang="ja">体験版=ブラウザ(PC・スマホ)/製品版=ダウンロード、PCのブラウザ(Windows・Mac・Linux の Chrome・Edge・Firefox・Safari)</span><span lang="en">Demo: browser (PC or phone) / Full: download for desktop browsers (Chrome, Edge, Firefox or Safari on Windows, Mac, Linux)</span></dd>
+          <dt><span lang="ja">価格</span><span lang="en">Price</span></dt><dd><span lang="ja">体験版 無料 / 製品版 $2.99</span><span lang="en">Free demo / Full game $2.99</span></dd>
+          <dt><span lang="ja">言語</span><span lang="en">Languages</span></dt><dd>日本語 / English</dd>
+          <dt><span lang="ja">公開日</span><span lang="en">Released</span></dt><dd>2026.12.06</dd>
+          <dt><span lang="ja">生成AI</span><span lang="en">Generative AI</span></dt><dd><span lang="ja">プログラムと文章の作成に生成AIを使用。タイトルの絵、オープニングと結末の場面、船の駒の絵は Google Gemini、BGM は Google Gemini。効果音はプログラムで合成</span><span lang="en">Code and text written with generative AI. Title art, opening and ending scenes and ship pieces by Google Gemini; music by Google Gemini. Sound effects synthesized in code</span></dd>
+          <dt><span lang="ja">制作</span><span lang="en">Made by</span></dt><dd>PAY <small>(AI Assisted)</small></dd>
+        </dl>
+      </div>
+      <div class="embed">
+        <h2><small>PLAY</small><span lang="ja">今すぐ遊ぶ</span><span lang="en">Play now</span></h2>
+        <iframe src="https://itch.io/embed/5529578?linkback=true" title="itch.io" loading="lazy"></iframe>
+        <p><span lang="ja">体験版(第1章)は itch.io のブラウザで無料で遊べます。</span><span lang="en">Chapter 1 is free to play in your browser on itch.io.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
