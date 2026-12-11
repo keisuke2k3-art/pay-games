@@ -481,12 +481,13 @@ dl.spec dt { font-weight: 800; padding-right: 24px; }
   var g = (window.PAY_GAMES || []).filter(function (x) { return x.slug === "the-silent-press"; })[0];
   if (!g || !g.onSale) return;
   function q(k) { return document.querySelector('[data-sale="' + k + '"]'); }
-  var ja = "12/3 3:00(日本時間)まで40%オフ", en = "40% off through Dec 2 (18:00 UTC)";
+  var sp = g.sale.salePrice, pct = g.sale.pct;   // 期間と価格は games.js の sale だけで決める
+  var ja = "1/5 3:00(日本時間)まで" + pct + "%オフ", en = pct + "% off through Jan 4 (18:00 UTC)";
   var e;
-  if ((e = q("mast"))) e.innerHTML = '<span lang="ja">製品版 $2.99(40%オフ)</span><span lang="en">Full game $2.99 (40% off)</span>';
-  if ((e = q("btn"))) e.innerHTML = "<s>$4.99</s> $2.99 &middot; itch.io";
-  if ((e = q("spec"))) e.innerHTML = '<span lang="ja">$2.99(' + ja + '。通常 $4.99)</span><span lang="en">$2.99 (' + en + '; usually $4.99)</span>';
-  if ((e = q("box"))) e.innerHTML = '<s>$4.99</s>$2.99<small><span lang="ja">製品版</span><span lang="en">full game</span></small><span class="sale-note"><span lang="ja">' + ja + '</span><span lang="en">' + en + '</span></span>';
+  if ((e = q("mast"))) e.innerHTML = '<span lang="ja">製品版 ' + sp + '(' + pct + '%オフ)</span><span lang="en">Full game ' + sp + ' (' + pct + '% off)</span>';
+  if ((e = q("btn"))) e.innerHTML = "<s>$4.99</s> " + sp + " &middot; itch.io";
+  if ((e = q("spec"))) e.innerHTML = '<span lang="ja">' + sp + '(' + ja + '。通常 $4.99)</span><span lang="en">' + sp + ' (' + en + '; usually $4.99)</span>';
+  if ((e = q("box"))) e.innerHTML = '<s>$4.99</s>' + sp + '<small><span lang="ja">製品版</span><span lang="en">full game</span></small><span class="sale-note"><span lang="ja">' + ja + '</span><span lang="en">' + en + '</span></span>';
 })();
 </script>
 <script>

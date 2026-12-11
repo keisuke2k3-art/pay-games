@@ -20,6 +20,13 @@ window.PAY_GAMES = [
     itch: "https://pay-k.itch.io/clockwork-republic",
     buy: "https://pay-k.itch.io/clockwork-republic/purchase",
     itchId: 5560134,
+    sale: {
+      from: "2026-12-18T03:00:00+09:00", to: "2027-01-05T03:00:00+09:00",   // Winter Sale 2026(自前のセール。itch の sale 232717/232719/232720 とバンドル 232722 に合わせる)
+      priceShort: { ja: "$3.49(30%オフ)", en: "$3.49 (30% off)" },
+      price: { ja: "体験版 無料 / 製品版 $3.49(1/5 3:00まで30%オフ)", en: "Free demo / Full game $3.49 (30% off through Jan 4 UTC)" },
+      bar: { ja: "冬のセール 30%オフ・全5作バンドル $7.99", en: "Winter sale: 30% off, 5-game bundle $7.99" },
+      pct: 30, salePrice: "$3.49"
+    },
     released: "2026-12-09",
     status: { ja: "公開中", en: "Released" },
     title: { ja: "歯車の共和国(Clockwork Republic)", en: "Clockwork Republic" },
@@ -61,6 +68,12 @@ window.PAY_GAMES = [
     priceShort: { ja: "$2.99", en: "$2.99" },
     play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
     itchId: 5529578,
+    sale: {
+      from: "2026-12-18T03:00:00+09:00", to: "2027-01-05T03:00:00+09:00",   // Winter Sale 2026(自前のセール。itch の sale 232717/232719/232720 とバンドル 232722 に合わせる)
+      priceShort: { ja: "$1.97(34%オフ)", en: "$1.97 (34% off)" },
+      price: { ja: "体験版 無料 / 製品版 $1.97(1/5 3:00まで34%オフ)", en: "Free demo / Full game $1.97 (34% off through Jan 4 UTC)" },
+      pct: 34, salePrice: "$1.97"
+    },
     released: "2026-12-06",
     status: { ja: "製品版 販売中", en: "Full game on sale" },
     title: { ja: "保険金チェス 沈めて儲けろ(Sink or Swindle)", en: "Sink or Swindle" },
@@ -102,6 +115,12 @@ window.PAY_GAMES = [
     priceShort: { ja: "$2.99", en: "$2.99" },
     play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
     itchId: 5451712,
+    sale: {
+      from: "2026-12-18T03:00:00+09:00", to: "2027-01-05T03:00:00+09:00",   // Winter Sale 2026(自前のセール。itch の sale 232717/232719/232720 とバンドル 232722 に合わせる)
+      priceShort: { ja: "$1.97(34%オフ)", en: "$1.97 (34% off)" },
+      price: { ja: "体験版 無料 / 製品版 $1.97(1/5 3:00まで34%オフ)", en: "Free demo / Full version $1.97 (34% off through Jan 4 UTC)" },
+      pct: 34, salePrice: "$1.97"
+    },
     released: "2026-11-26",
     status: { ja: "製品版 販売中", en: "Full version on sale" },
     title: { ja: "打ち上げは成功しました(The Launch Was a Success)", en: "The Launch Was a Success" },
@@ -164,10 +183,10 @@ window.PAY_GAMES = [
     play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
     itchId: 5177559,
     sale: {                                   // 期間中だけ価格の表示が変わる(下の「期間限定のセール表示」)。itch のセールの日程と必ず合わせる
-      from: "2026-11-27T17:00:00+09:00", to: "2026-12-03T03:00:00+09:00",   // Creator Day & Black Friday 2026(itch 公式の日程)
-      priceShort: { ja: "$2.99(40%オフ)", en: "$2.99 (40% off)" },
-      price: { ja: "体験版 無料 / 製品版 $2.99(12/3 3:00まで40%オフ)", en: "Free demo / Full game $2.99 (40% off through Dec 2 UTC)" },
-      bar: { ja: "40%オフ 12/3まで", en: "40% off through Dec 2" }
+      from: "2026-12-18T03:00:00+09:00", to: "2027-01-05T03:00:00+09:00",   // Winter Sale 2026(自前のセール。itch の sale 232717/232719/232720 とバンドル 232722 に合わせる)
+      priceShort: { ja: "$2.49(50%オフ)", en: "$2.49 (50% off)" },
+      price: { ja: "体験版 無料 / 製品版 $2.49(1/5 3:00まで50%オフ)", en: "Free demo / Full game $2.49 (50% off through Jan 4 UTC)" },
+      pct: 50, salePrice: "$2.49"
     },
     released: "2026-10-18",
     status: { ja: "公開中", en: "Released" },
@@ -193,6 +212,12 @@ window.PAY_GAMES = [
     priceShort: { ja: "$2.99", en: "$2.99" },            // 「製品版」ボタンの横に出す価格(featured でない作品用)
     play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
     itchId: 5098909,
+    sale: {
+      from: "2026-12-18T03:00:00+09:00", to: "2027-01-05T03:00:00+09:00",   // Winter Sale 2026(自前のセール。itch の sale 232717/232719/232720 とバンドル 232722 に合わせる)
+      priceShort: { ja: "$1.97(34%オフ)", en: "$1.97 (34% off)" },
+      price: { ja: "体験版 無料 / 完全版 $1.97(1/5 3:00まで34%オフ)", en: "Free demo / Full version $1.97 (34% off through Jan 4 UTC)" },
+      pct: 34, salePrice: "$1.97"
+    },
     released: "2026-10-04",
     status: { ja: "完全版 販売中", en: "Full version on sale" },
     title: { ja: "連打決裁 ポンポン・スタンパー", en: "Press & Pass" },
