@@ -309,7 +309,7 @@ window.PAY_GAMES = [
       en: "One design. 100 days. Zero intervention."
     },
     genre: { ja: "ディストピア生態系シミュレーション", en: "Dystopian ecosystem simulation" },
-    cover: "https://img.itch.zone/aW1nLzI4MTM2MjU4LnBuZw==/original/CkwFu9.png",
+    cover: "https://img.itch.zone/aW1nLzMxODk0MzAyLnBuZw==/original/S3jiEJ.png",
     accent: "#F2A93B",
     price: { ja: "無料", en: "Free" },
     tags: [{ ja: "18の実験・★54", en: "18 experiments, 54 stars" }, { ja: "サイトで遊べる", en: "Play on this site" }],
