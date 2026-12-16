@@ -41,7 +41,7 @@ const CSS = `.pay-rel{max-width:1040px;margin:40px auto 32px;padding:0 16px;box-
 .pay-rel li{margin:0}
 .pay-rel a.pay-rel-card{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;overflow:hidden;background:color-mix(in srgb,currentColor 4%,transparent)}
 .pay-rel a.pay-rel-card:hover,.pay-rel a.pay-rel-card:focus-visible{border-color:color-mix(in srgb,currentColor 45%,transparent)}
-.pay-rel img{display:block;width:100%;aspect-ratio:63/50;object-fit:cover;background:color-mix(in srgb,currentColor 10%,transparent)}
+.pay-rel img{display:block;width:100%;height:auto;aspect-ratio:63/50;object-fit:cover;background:color-mix(in srgb,currentColor 10%,transparent)}
 .pay-rel .pay-rel-t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
 .pay-rel b{font-size:.95rem;line-height:1.35}
 .pay-rel .pay-rel-s{font-size:.8rem;line-height:1.5;opacity:.8}
