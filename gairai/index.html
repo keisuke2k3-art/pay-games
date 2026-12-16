@@ -292,5 +292,23 @@ syncChips();render();years();
 const h=location.hash.slice(1);if(h&&T[h])openD(h);
 }
 </script>
+<!-- pay-related -->
+<style>.pay-rel{max-width:1040px;margin:40px auto 32px;padding:0 16px;box-sizing:border-box;color:inherit;font:inherit}
+.pay-rel h2{font-size:1rem;margin:0 0 4px;letter-spacing:.02em}
+.pay-rel p.pay-rel-lead{margin:0 0 14px;font-size:.85rem;opacity:.72}
+.pay-rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pay-rel li{margin:0}
+.pay-rel a.pay-rel-card{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;overflow:hidden;background:color-mix(in srgb,currentColor 4%,transparent)}
+.pay-rel a.pay-rel-card:hover,.pay-rel a.pay-rel-card:focus-visible{border-color:color-mix(in srgb,currentColor 45%,transparent)}
+.pay-rel img{display:block;width:100%;aspect-ratio:63/50;object-fit:cover;background:color-mix(in srgb,currentColor 10%,transparent)}
+.pay-rel .pay-rel-t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pay-rel b{font-size:.95rem;line-height:1.35}
+.pay-rel .pay-rel-s{font-size:.8rem;line-height:1.5;opacity:.8}
+.pay-rel .pay-rel-m{margin-top:auto;font-size:.75rem;opacity:.65}
+.pay-rel a.pay-rel-all{display:inline-block;margin-top:14px;font-size:.85rem;color:inherit}
+@media (max-width:640px){.pay-rel ul{grid-template-columns:1fr}.pay-rel a.pay-rel-card{flex-direction:row}.pay-rel img{width:120px;flex:none;aspect-ratio:63/50;height:auto;align-self:flex-start}}</style>
+<aside class="pay-rel" aria-labelledby="pay-rel-h"><h2 id="pay-rel-h">PAY のゲーム</h2><p class="pay-rel-lead">このページの作者が作っているゲームです。</p><ul><li><a class="pay-rel-card" href="https://keisuke2k3-art.github.io/pay-games/games/frogbit-sweeper/?src=gairai" data-game="frogbit-sweeper"><img src="https://img.itch.zone/aW1nLzI4OTc3NzMwLmpwZw==/original/vAJVb1.jpg" alt="" loading="lazy" decoding="async" width="630" height="500"><span class="pay-rel-t"><b>FROGBIT SWEEPER</b><span class="pay-rel-s">すくっても、すくっても、また生えてくる。</span><span class="pay-rel-m">8-bit アクアリウム・アクション ・ 無料</span></span></a></li><li><a class="pay-rel-card" href="https://keisuke2k3-art.github.io/pay-games/games/project-genesis/?src=gairai" data-game="project-genesis"><img src="https://img.itch.zone/aW1nLzI4MTM2MjU4LnBuZw==/original/CkwFu9.png" alt="" loading="lazy" decoding="async" width="630" height="500"><span class="pay-rel-t"><b>PROJECT GENESIS</b><span class="pay-rel-s">設計は一度きり。100日間、介入不可。</span><span class="pay-rel-m">ディストピア生態系シミュレーション ・ 無料</span></span></a></li><li><a class="pay-rel-card" href="https://keisuke2k3-art.github.io/pay-games/games/fish-match/?src=gairai" data-game="fish-match"><img src="https://img.itch.zone/aW1nLzI5NDczNTU2LmpwZw==/original/rMSu1c.jpg" alt="" loading="lazy" decoding="async" width="630" height="500"><span class="pay-rel-t"><b>フィッシュマッチ</b><span class="pay-rel-s">その魚、本当にうちの水槽に入れて大丈夫……?</span><span class="pay-rel-m">アクアリウム・マッチングシミュレーター ・ 無料</span></span></a></li></ul><a class="pay-rel-all" href="https://keisuke2k3-art.github.io/pay-games/?src=gairai">ほかの作品も見る →</a></aside>
+<script>document.querySelectorAll('.pay-rel a').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','related_click',{from:'gairai',to_game:a.dataset.game||'top'})})})</script>
+<!-- /pay-related -->
 </body>
 </html>
