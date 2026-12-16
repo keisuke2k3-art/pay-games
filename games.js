@@ -269,7 +269,7 @@ window.PAY_GAMES = [
       en: "Is this fish really safe for your tank...?"
     },
     genre: { ja: "アクアリウム・マッチングシミュレーター", en: "Aquarium matchmaking sim" },
-    cover: "https://img.itch.zone/aW1nLzI5NDczNTU2LmpwZw==/original/rMSu1c.jpg",
+    cover: "https://img.itch.zone/aW1nLzMzMzEzNTI1LnBuZw==/original/gSYSB0.png",
     accent: "#FF4F7B",
     price: { ja: "無料", en: "Free" },
     tags: [{ ja: "1プレイ約3分", en: "About 3 min per run" }, { ja: "PC・スマホ対応", en: "PC & mobile" }],
