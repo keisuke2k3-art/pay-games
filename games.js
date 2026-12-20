@@ -14,11 +14,64 @@
    ========================================================= */
 window.PAY_GAMES = [
   {
+    slug: "abyss-graft",
+    short: { ja: "アビス・グラフト", en: "ABYSS GRAFT" },
+    itch: "https://pay-k.itch.io/abyss-graft",
+    itchId: 5674404,
+    play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
+    released: "2026-12-20",
+    status: { ja: "体験版 公開中・1/22 発売", en: "Demo out now, full game Jan 22" },
+    title: { ja: "アビス・グラフト(ABYSS GRAFT)", en: "ABYSS GRAFT" },
+    tagline: {
+      ja: "骨だけの魚に深海生物の部位を縫い付けて、水深5,000mへ沈める。途中で出会う深海生物は実在の40種。",
+      en: "Stitch deep-sea parts onto a bare fish skeleton and sink it to 5,000 m. You meet 40 real deep-sea species on the way down."
+    },
+    genre: { ja: "深層生体ローグライク", en: "Deep-sea biograft roguelike" },
+    cover: "https://keisuke2k3-art.github.io/pay-games/games/abyss-graft/img/cover.jpg",
+    accent: "#4FC3D9",
+    price: { ja: "体験版 無料 / 製品版 $2.99(1/22 発売)", en: "Free demo / Full game $2.99 (out Jan 22)" },
+    tags: [{ ja: "体験版は無料", en: "Free demo" }, { ja: "ブラウザ・スマホ対応", en: "Browser & mobile" }, { ja: "日本語 / English", en: "English / Japanese" }],
+    crop: [.5, .42, .72],
+    // 発売日時(日本時間 1/22 23:00)を過ぎると、下の then の中身が自動で上書きされる(下の「発売日の切り替え」)。
+    // 発売が延びたら at を書き換えるだけ。作品ページ(games/abyss-graft/)の表示もこの日時で切り替わる
+    launch: {
+      at: "2027-01-22T23:00:00+09:00",
+      then: {
+        buy: "https://pay-k.itch.io/abyss-graft/purchase",
+        priceShort: { ja: "$2.99", en: "$2.99" },
+        status: { ja: "製品版 販売中", en: "Full game on sale" },
+        price: { ja: "体験版 無料 / 製品版 $2.99", en: "Free demo / Full game $2.99" },
+        released: "2027-01-22",
+        featured: {                                  // 発売と同時にこの作品を注目作にする(ほかの作品の featured は外れる)
+          bar: { ja: "深層生体ローグライク", en: "Deep-sea biograft roguelike" },
+          priceShort: { ja: "$2.99", en: "$2.99" },
+          label: { ja: "新作", en: "New release" },
+          masthead: "ABYSS GRAFT",
+          sub: "アビス・グラフト",
+          points: [
+            { ja: "実在の深海生物40種", en: "40 real deep-sea species" },
+            { ja: "エンディング12種", en: "12 endings" },
+            { ja: "日本語 / English", en: "English / Japanese" }
+          ],
+          play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
+          playNote: { ja: "ブラウザ・スマホ対応", en: "Plays in your browser, PC or phone" },
+          demo: { ja: "体験版は水深1,000m(5層)まで。製品版は25層・5,000m。", en: "The demo goes down to 1,000 m (5 layers). The full game has 25 layers down to 5,000 m." },
+          shots: [
+            { src: "https://keisuke2k3-art.github.io/pay-games/games/abyss-graft/img/shot-surgery.jpg", cap: { ja: "骨に部位を縫い付ける", en: "Stitch parts onto the bone" } },
+            { src: "https://keisuke2k3-art.github.io/pay-games/games/abyss-graft/img/shot-giant.jpg", cap: { ja: "深く潜ると巨大生物が横切る", en: "Giants pass in the deep" } }
+          ]
+        }
+      }
+    }
+  },
+  {
     slug: "clockwork-republic",
     short: { ja: "歯車の共和国", en: "Clockwork Republic" },
     fx: "gold",
     itch: "https://pay-k.itch.io/clockwork-republic",
     buy: "https://pay-k.itch.io/clockwork-republic/purchase",
+    priceShort: { ja: "$4.99", en: "$4.99" },         // 注目作から外れたとき(1/22 にアビス・グラフトへ移る)にも価格とボタン名が出るように
+    play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
     itchId: 5560134,
     sale: {
       from: "2026-12-18T03:00:00+09:00", to: "2027-01-05T03:00:00+09:00",   // Winter Sale 2026(自前のセール。itch の sale 232717/232719/232720 とバンドル 232722 に合わせる)
@@ -326,6 +379,21 @@ window.PAY_PROFILE = {
   blogName: "Synth-Aquarium",
   ga: "G-YRLZTCPTSE"          // Google アナリティクスの測定 ID(サイト・ブログ・itch.io で共通)
 };
+
+/* 発売日の切り替え
+   launch を付けた作品は、launch.at を過ぎると launch.then の中身で上書きされ、g.launched が true になる。
+   体験版だけ先に出して、発売の瞬間に「製品版を買う」ボタンと価格を出すためのもの。発売前は何も変わらない */
+(function () {
+  var now = Date.now();
+  (window.PAY_GAMES || []).forEach(function (g) {
+    var L = g.launch;
+    if (!L) return;
+    g.launched = now >= Date.parse(L.at);
+    if (!g.launched || !L.then) return;
+    for (var k in L.then) g[k] = L.then[k];
+    if (L.then.featured) (window.PAY_GAMES || []).forEach(function (o) { if (o !== g) delete o.featured; });
+  });
+})();
 
 /* 期間限定のセール表示
    sale を付けた作品は、from 〜 to の間だけ価格の表示(price・priceShort・上部バーの一言)がセール用に変わり、
