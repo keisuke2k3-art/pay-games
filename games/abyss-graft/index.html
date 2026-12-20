@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アビス・グラフト ABYSS GRAFT | 深層生体ローグライク | PAY</title>
+<meta name="description" content="骨だけの魚に深海生物の部位を縫い付けて、水深5,000mへ沈める深層生体ローグライク。魚は操作しない。縫う位置と向きで泳ぎ方が決まる。途中で出会う深海生物は実在の40種。体験版は無料、製品版は2027年1月22日発売 $2.99。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アビス・グラフト / ABYSS GRAFT">
+<meta property="og:description" content="骨だけの魚に深海生物の部位を縫い付けて、5,000mの海に沈める。体験版は無料。">
+<meta property="og:image" content="https://keisuke2k3-art.github.io/pay-games/games/abyss-graft/img/cover-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://keisuke2k3-art.github.io/pay-games/games/abyss-graft/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2305090c'/><path d='M18 52 Q50 26 82 50 Q50 74 18 52Z' fill='none' stroke='%234FC3D9' stroke-width='7'/><circle cx='68' cy='49' r='5' fill='%23d4566a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../games.js"></script>
+<script src="../../site.js"></script>
+<script>
+/* 発売の前後で表示を切り替える(games.js の launch.at を過ぎると html に launched が付く) */
+(function () {
+  var g = (window.PAY_GAMES || []).filter(function (x) { return x.slug === "abyss-graft"; })[0];
+  if (g && g.launched) document.documentElement.classList.add("launched");
+})();
+</script>
+<style>
+/* 深海の観測機:黒い水、ホロの骨の青、縫い付けた部位の生肉の赤 */
+:root {
+  --bg: #05090c;
+  --surface: #0b1419;
+  --text: #d6e4e8;
+  --sub: #86a0a8;
+  --accent: #4FC3D9;    /* ホロの骨 */
+  --flesh: #d4566a;     /* 部位の生肉 */
+  --rule: #1c2c33;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --pay-bg: var(--bg);
+  --pay-fg: var(--text);
+  --pay-line: color-mix(in srgb, var(--text) 16%, transparent);
+  --pay-accent: var(--accent);
+  --pay-bar-bg: color-mix(in srgb, var(--bg) 86%, transparent);
+  --pay-bar-fg: var(--text);
+  --pay-bar-bg-solid: var(--bg);
+}
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.85 "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { text-wrap: balance; }
+a { color: var(--accent); }
+
+/* 発売前(.pre)と発売後(.post)の出し分け */
+.post { display: none !important; }
+html.launched .pre { display: none !important; }
+html.launched .post { display: revert !important; }
+html.launched .btn.post { display: inline-flex !important; }
+
+.hero {
+  max-width: 1160px; margin: 0 auto;
+  padding: calc(96px + env(safe-area-inset-top, 0px)) 20px 72px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center;
+}
+.eyebrow { font: 500 13px/1 var(--mono); letter-spacing: .16em; color: var(--sub); margin: 0 0 18px; }
+.hero h1 { margin: 0; font: 500 clamp(34px, 5vw, 58px)/1.15 var(--mono); letter-spacing: .14em; color: var(--accent); text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent); }
+.hero h1 .sub { display: block; font: 700 .36em/1.4 "Zen Kaku Gothic New", sans-serif; letter-spacing: .08em; margin-top: 14px; color: var(--text); text-shadow: none; }
+.hero .catch { margin: 26px 0 30px; font-size: clamp(17px, 1.9vw, 20px); max-width: 26em; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; gap: 10px; align-items: baseline; background: var(--accent); color: #031015; text-decoration: none;
+  font: 700 17px/1 "Zen Kaku Gothic New", sans-serif; padding: 17px 26px; border-radius: 3px;
+}
+.btn small { font: 500 13px/1 var(--mono); opacity: .85; }
+.btn--buy { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--flesh); }
+.btn--soon { background: transparent; color: var(--sub); box-shadow: inset 0 0 0 1px var(--rule); cursor: default; }
+a.btn:hover { filter: brightness(1.12); }
+.btn:focus-visible { outline: 3px solid var(--flesh); outline-offset: 3px; }
+.note { font-size: 13px; color: var(--sub); margin: 12px 0 0; }
+.cover { margin: 0; position: relative; }
+.cover img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.cover figcaption { position: absolute; left: 12px; top: 10px; font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--accent); opacity: .8; }
+
+section h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 24px; }
+section h2 small { display: block; font: 500 12px/1 var(--mono); letter-spacing: .18em; color: var(--accent); margin-bottom: 10px; }
+.block { padding: 0 0 88px; }
+.about p { max-width: 36em; margin: 0 0 16px; font-size: 17px; }
+.feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 1px solid var(--accent); }
+.feat li { padding: 22px 22px 22px 0; border-bottom: 1px solid var(--rule); }
+.feat h3 { margin: 0 0 6px; font-size: 18px; }
+.feat h3 b { font: 500 1em/1 var(--mono); color: var(--flesh); margin-right: .3em; }
+.feat p { margin: 0; color: var(--sub); }
+.shots .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.shots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); background: var(--surface); }
+.video { margin-top: 28px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+.spec .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+dt, dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--pay-line); }
+dt { color: var(--accent); padding-right: 24px; }
+.embed iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; }
+.embed p { font-size: 14px; color: var(--sub); }
+
+@media (max-width: 860px) {
+  .hero, .spec .row { grid-template-columns: 1fr; }
+  .hero { gap: 40px; }
+}
+</style>
+<script type="application/ld+json" id="ld-game">{"@context":"https://schema.org","@type":"VideoGame","name":"アビス・グラフト(ABYSS GRAFT)","alternateName":"ABYSS GRAFT","url":"https://keisuke2k3-art.github.io/pay-games/games/abyss-graft/","description":"骨だけの魚に深海生物の部位を縫い付けて、水深5,000mへ沈める深層生体ローグライク。魚は操作せず、縫う位置と向きで泳ぎ方が決まる。途中で出会う深海生物は実在の40種。体験版は無料、製品版は2027年1月22日発売。","image":"https://keisuke2k3-art.github.io/pay-games/games/abyss-graft/img/cover-1200.jpg","genre":["深層生体ローグライク","Roguelike"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any (web browser)","inLanguage":["ja","en"],"datePublished":"2026-12-20","author":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"publisher":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free demo","price":"0","priceCurrency":"USD","url":"https://pay-k.itch.io/abyss-graft"},{"@type":"Offer","name":"Full game","price":"2.99","priceCurrency":"USD","availabilityStarts":"2027-01-22T23:00:00+09:00","url":"https://pay-k.itch.io/abyss-graft"}],"sameAs":["https://pay-k.itch.io/abyss-graft","https://www.youtube.com/watch?v=cRNEnPRV4ck"]}</script>
+</head>
+<body data-game="abyss-graft">
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">DEPTH 0 → 5,000 M · 40 SPECIES</p>
+      <h1>ABYSS GRAFT<span class="sub"><span lang="ja">アビス・グラフト<br>深層生体ローグライク</span><span lang="en">A deep-sea biograft roguelike</span></span></h1>
+      <p class="catch"><span lang="ja">骨だけの魚に深海生物の部位を縫い付けて、5,000mの海に沈める。魚は操作しません。縫う位置と向きで、泳ぎ方が決まります。</span><span lang="en">Stitch deep-sea parts onto a bare fish skeleton and sink it to 5,000 m. You don't steer. Where you stitch each part, and which way it faces, decides how it swims.</span></p>
+      <div class="btns" data-meta-below>
+        <a class="btn" href="https://pay-k.itch.io/abyss-graft"><span lang="ja">無料体験版を遊ぶ</span><span lang="en">Play the free demo</span></a>
+        <span class="btn btn--soon pre"><span lang="ja">製品版 1/22 発売</span><span lang="en">Full game Jan 22</span><small>$2.99</small></span>
+        <a class="btn btn--buy post" href="https://pay-k.itch.io/abyss-graft/purchase"><span lang="ja">製品版を買う</span><span lang="en">Buy the full game</span><small>$2.99</small></a>
+      </div>
+      <p class="note"><span lang="ja">体験版=水深1,000m(5層)まで。PC・スマホのブラウザで遊べます。</span><span lang="en">The demo goes down to 1,000 m (5 layers). Plays in your browser on PC or phone.</span>
+        <span class="pre"><span lang="ja">製品版は2027年1月22日(金)23時(日本時間)に itch.io で発売します。</span><span lang="en">The full game comes out on itch.io on January 22, 2027 (14:00 UTC).</span></span></p>
+    </div>
+    <figure class="cover">
+      <img src="img/cover-1200.jpg" alt="ホロの骨に深海生物の部位を縫い付けた魚が、巨大な影の前を沈んでいく" width="1200" height="952">
+      <figcaption>BUOY-3 · OBSERVATION</figcaption>
+    </figure>
+  </section>
+
+  <section class="block about">
+    <div class="wrap">
+      <h2><small>OVERVIEW</small><span lang="ja">ゲーム概要</span><span lang="en">Overview</span></h2>
+      <p><span lang="ja">あなたは、機械が入れなくなった海のそばの研究所で働く技師です。潜るたびに、手術台には骨だけの魚が1体あります。深海生物から切り取った部位を縫い付けます。アンコウの誘い灯、イカの漏斗、タコの腕、カニの甲羅などです。どこに縫うか、どちらへ向けるかで泳ぎ方が決まります。放す前に、点線で泳ぐ道筋の予測が見えます。</span><span lang="en">You are a technician at a research lab by a sea that machines can no longer enter. Each dive starts with a skeleton on the operating table. Sew on parts cut from deep-sea animals: an anglerfish lure, a squid siphon, an octopus arm, a crab shell. Where you stitch a part, and which way it faces, decides how the fish swims. A dotted line shows the predicted path before you let it go.</span></p>
+      <p><span lang="ja">あとは沈んでいく魚を見守ります。層の間に1回だけ執刀できます。部位の移植・強化・変異のどれかを選び、闇に追いつかれる前に5,000mを目指します。途中で出会うデメニギス、ラブカ、メンダコ、ダイオウイカなどは、観測すると図鑑に記録されます。</span><span lang="en">Then it sinks, and you watch. Between layers you get one more operation: graft a new part, strengthen one, or mutate the body, and try to reach 5,000 m before the dark catches up. Barreleyes, frilled sharks, dumbo octopuses and giant squid you meet on the way are logged in your field guide.</span></p>
+    </div>
+  </section>
+
+  <section class="block feat">
+    <div class="wrap">
+      <h2><small>FEATURES</small><span lang="ja">ゲームの特徴</span><span lang="en">Features</span></h2>
+      <ul>
+        <li><h3><span lang="ja">縫い方で泳ぎ方が変わる</span><span lang="en">Your stitches steer</span></h3><p><span lang="ja">部位27種、骨格7種、変異16種。組み合わせで生まれる隠れた形質が12種あります。</span><span lang="en">27 parts, 7 skeletons, 16 mutations and 12 hidden combinations.</span></p></li>
+        <li><h3><span lang="ja"><b>25</b>層の深海</span><span lang="en"><b>25</b> layers down</span></h3><p><span lang="ja">薄明の水、峡谷、熱水噴出孔、深淵。深さごとに岩と光と生き物が変わります。</span><span lang="en">Twilight water, canyons, hydrothermal vents and the abyss, each with its own rock, light and life.</span></p></li>
+        <li><h3><span lang="ja">実在の深海生物<b>40</b>種</span><span lang="en"><b>40</b> real species</span></h3><p><span lang="ja">観測すると学名・深さ・大きさが図鑑に残ります。まれに横切る巨大生物は5種。</span><span lang="en">Each one you observe goes in the guide with its scientific name, depth and size. Five giants rarely pass by.</span></p></li>
+        <li><h3><span lang="ja">エンディング<b>12</b>種</span><span lang="en"><b>12</b> endings</span></h3><p><span lang="ja">魚の組み方で結末が変わります。全部を見た後に、もう1つあります。</span><span lang="en">How you built your fish decides the ending. One more waits after all of them.</span></p></li>
+        <li><h3><span lang="ja">資料<b>40</b>枚</span><span lang="en"><b>40</b> recovered files</span></h3><p><span lang="ja">潜るたびに届く資料で、海が閉じた理由が少しずつ分かります。</span><span lang="en">Files arrive after each dive and slowly explain why the sea was closed.</span></p></li>
+        <li><h3><span lang="ja">今日の深淵</span><span lang="en">Daily Abyss</span></h3><p><span lang="ja">1日1回、全員が同じ海に潜ります。最深部に着いた人には深度圧1〜10。</span><span lang="en">The same dive for every player, once a day. Depth pressure 1 to 10 for those who reach the bottom.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block shots">
+    <div class="wrap">
+      <h2><small>SCREENSHOTS</small><span lang="ja">スクリーンショット</span><span lang="en">Screenshots</span></h2>
+      <div class="row">
+        <img src="img/shot-surgery.jpg" alt="手術台で骨の魚に部位を縫い付ける" width="1280" height="720" loading="lazy">
+        <img src="img/shot-vents.jpg" alt="熱水噴出孔の層をクラゲと沈んでいく" width="1280" height="720" loading="lazy">
+        <img src="img/shot-gorge.jpg" alt="峡谷で岩をかわして泳ぐ" width="1280" height="720" loading="lazy">
+        <img src="img/shot-giant.jpg" alt="巨大生物の横を通り過ぎる" width="1280" height="720" loading="lazy">
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/cRNEnPRV4ck" title="ABYSS GRAFT teaser" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="block spec">
+    <div class="wrap row">
+      <div>
+        <h2><small>INFO</small><span lang="ja">作品情報</span><span lang="en">Game info</span></h2>
+        <dl>
+          <dt><span lang="ja">ジャンル</span><span lang="en">Genre</span></dt><dd><span lang="ja">深層生体ローグライク</span><span lang="en">Deep-sea biograft roguelike</span></dd>
+          <dt><span lang="ja">操作</span><span lang="en">Controls</span></dt><dd><span lang="ja">マウス・タッチ(縦画面)</span><span lang="en">Mouse, touch (portrait)</span></dd>
+          <dt><span lang="ja">プレイ環境</span><span lang="en">Platform</span></dt><dd><span lang="ja">ブラウザ(PC・スマホ)。記録はブラウザに保存</span><span lang="en">Browser on PC or phone. Progress is saved in your browser</span></dd>
+          <dt><span lang="ja">価格</span><span lang="en">Price</span></dt><dd><span lang="ja">体験版 無料 / 製品版 $2.99<span class="pre">(1/22 発売)</span></span><span lang="en">Free demo / Full game $2.99<span class="pre"> (out Jan 22)</span></span></dd>
+          <dt><span lang="ja">言語</span><span lang="en">Languages</span></dt><dd>日本語 / English</dd>
+          <dt><span lang="ja">公開日</span><span lang="en">Released</span></dt><dd><span class="pre"><span lang="ja">体験版 2026.12.20 / 製品版 2027.01.22</span><span lang="en">Demo 2026.12.20 / Full game 2027.01.22</span></span><span class="post">2027.01.22</span></dd>
+          <dt><span lang="ja">生成AI</span><span lang="en">Generative AI</span></dt><dd><span lang="ja">絵と曲は Google Gemini で作り、手で直しています。コードと文章は Claude(Anthropic)で書き、作者が手を入れています</span><span lang="en">The graphics and music were made with Google Gemini and edited by hand. The code and text were written with Claude (Anthropic) and edited by the developer</span></dd>
+          <dt><span lang="ja">制作</span><span lang="en">Made by</span></dt><dd>PAY <small>(AI Assisted)</small></dd>
+        </dl>
+      </div>
+      <div class="embed">
+        <h2><small>PLAY</small><span lang="ja">今すぐ遊ぶ</span><span lang="en">Play now</span></h2>
+        <iframe src="https://itch.io/embed/5674404?linkback=true&amp;dark=true" title="itch.io" loading="lazy"></iframe>
+        <p><span lang="ja">体験版(水深1,000mまで)は itch.io のブラウザで無料で遊べます。</span><span lang="en">The demo (down to 1,000 m) is free to play in your browser on itch.io.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
