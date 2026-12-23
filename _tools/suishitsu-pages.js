@@ -101,7 +101,7 @@ function page(m, u) {
   const ghTxt = gh != null ? "GH " + fmt(gh, 1) + "°dH(" + classifyGH(gh)[0] + ")" : "";
   const phTxt = p.ph != null ? "pH " + p.ph : "";
   const tdsTxt = p.tds != null ? "TDS " + p.tds + "mg/L" : "";
-  const title = m.n + "(" + m.p + ")の水道水の水質" + ([ghTxt, phTxt].filter(Boolean).length ? " — " + [ghTxt, phTxt].filter(Boolean).join("・") : "") + "｜水質スキャナ";
+  const title = m.n + "(" + m.p + ")の水道水の硬度・水質" + ([ghTxt, phTxt].filter(Boolean).length ? " — " + [ghTxt, phTxt].filter(Boolean).join("・") : "") + "｜水質スキャナ";
   const vals = [ghTxt, phTxt, tdsTxt].filter(Boolean).join("、");
   const desc = m.p + m.n + "の水道水の水質。" + (vals ? vals + "。" : "") + "出典: " + u.utility + "の公表した水質検査結果(" + when + ")。硬度・残留塩素・硝酸態窒素など、アクアリウムの水合わせ・換水の参考に。";
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -113,7 +113,7 @@ function page(m, u) {
     T_ICON_STYLE + '<script type="application/ld+json">' + JSON.stringify(ld) + "</script>" + T_GA + T_SVG;
 
   h += '<div class="wrap">\n  <nav class="crumb"><a href="../../">水質スキャナ</a> › <a href="../../p/' + pc + '/">' + esc(m.p) + "</a> › " + esc(m.n) + "</nav>\n";
-  h += '  <h1 class="pg">' + esc(m.p + m.n) + "の水道水の水質</h1>\n";
+  h += '  <h1 class="pg">' + esc(m.p + m.n) + "の水道水の硬度・水質</h1>\n";
   h += '  <div class="pg-meta"><span class="tag ok">' + icon("check") + "公表値</span><span>" + esc(u.utility) + "</span></div>\n";
   if (u.area_notes && u.area_notes[m.n]) h += '  <p class="lead">' + esc(u.area_notes[m.n]) + "</p>\n";
   h += '  <p class="lead">' + esc(u.utility) + "が公表している水質検査結果(" + esc(when) + ")をもとに表示しています。</p>\n";
