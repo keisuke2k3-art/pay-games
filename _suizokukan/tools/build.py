@@ -34,6 +34,8 @@ def load(live_path):
     ids, names = {a["id"] for a in aqs}, {s["name"] for s in species}
     if len(ids) != len(aqs) or len(names) != len(species):
         raise ValueError("id か種名が重複しています")
+    if any(not s["kind"] for s in species):
+        raise ValueError("species.psv の kind(細かい分類)が空の行があります")
     for p in C.read("pages"):
         pages.setdefault(p["id"], {})[p["type"]] = p["url"]
     for h in C.read("holdings"):
@@ -74,7 +76,7 @@ def main():
             "s": sorted(order[n] for n in hs), "live": l or None}.items() if v not in (None, "", 0, []) or k in ("a", "s")})
     data = {"updated": live["updated"], "groups": list(dict.fromkeys(s["group"] for s in species)), "species": [], "aq": items}
     gi = {g: i for i, g in enumerate(data["groups"])}
-    data["species"] = [[s["name"], gi[s["group"]], s["aliases"]] for s in species]
+    data["species"] = [[s["name"], gi[s["group"]], s["aliases"], s["kind"]] for s in species]
     dump = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "data.json"), "w", encoding="utf-8") as fo:
         fo.write(dump(data))
