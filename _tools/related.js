@@ -22,6 +22,7 @@ const GROUPS = [
   { from: "ryutsu",      files: ["ryutsu/index.html"],   games: ["fish-match", "cycle", "project-genesis"] },
   { from: "mizukusa",    files: ["mizukusa/index.html"], games: ["frogbit-sweeper", "cycle", "project-genesis"] },
   { from: "gairai",      files: ["gairai/index.html"],   games: ["frogbit-sweeper", "project-genesis", "fish-match"] },
+  { from: "mizugoyomi",  files: ["mizugoyomi/index.html"], games: ["cycle", "fish-match", "frogbit-sweeper"] },
   { from: "kokkai-log",  files: ["kokkai-log/index.html"], games: ["clockwork-republic", "the-launch-was-a-success", "the-silent-press"] },
 ];
 
