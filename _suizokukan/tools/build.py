@@ -73,8 +73,10 @@ def main():
             "h": f.get("hours"), "cl": f.get("closed"), "a": int(f["adult"]) if f.get("adult") else None, "ch": f.get("child"), "pn": f.get("price_note"),
             "sh": f.get("source_hours"), "sp": f.get("source_price"), "ck": f.get("checked"),
             "pg": {**l.pop("pg", {}), **pages.get(a["id"], {})}, "sch": max((h["seen"].replace("manual ", "") for h in hs.values()), default=None),
-            "s": sorted(order[n] for n in hs), "live": l or None}.items() if v not in (None, "", 0, []) or k in ("a", "s")})
-    data = {"updated": live["updated"], "groups": list(dict.fromkeys(s["group"] for s in species)), "species": [], "aq": items}
+            "s": sorted(order[n] for n in hs), "live": {k: v for k, v in l.items() if k != "miss"} or None}.items() if v not in (None, "", 0, []) or k in ("a", "s")})
+    ids = {i["id"] for i in items}
+    moves = [m for m in live.get("moves", []) if m["id"] in ids and all(n in order for n in m["s"])]
+    data = {"updated": live["updated"], "moves": [{**m, "s": [order[n] for n in m["s"]]} for m in reversed(moves)][:300], "groups": list(dict.fromkeys(s["group"] for s in species)), "species": [], "aq": items}
     gi = {g: i for i, g in enumerate(data["groups"])}
     data["species"] = [[s["name"], gi[s["group"]], s["aliases"], s["kind"]] for s in species]
     dump = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":"))
@@ -98,6 +100,8 @@ def main():
             head = fp.readline().strip().split("|")
         con.execute(f'create table {name} ({", ".join(chr(34) + h + chr(34) for h in head)})')
         con.executemany(f'insert into {name} values ({",".join("?" * len(head))})', [[r[h] for h in head] for r in C.read(name)])
+    con.execute("create table moves (date, id, type, species, title, source)")
+    con.executemany("insert into moves values (?,?,?,?,?,?)", [(m["d"], m["id"], m["t"], n, m["x"], m["u"]) for m in moves for n in m["s"]])
     con.commit()
     con.close()
     print(f"{len(items)}館 / 種 {len(species)} / 展示 {sum(len(i['s']) for i in items)}件 / 営業時間あり {sum('h' in i for i in items)} / 料金あり {sum(i['a'] is not None for i in items)}")

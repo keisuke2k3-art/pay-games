@@ -24,6 +24,25 @@ class T(unittest.TestCase):
         m = C.Matcher([{"name": n, "aliases": ""} for n in ("ボラ", "トド", "オウサマペンギン", "コウテイペンギン", "ミズクラゲ")])
         self.assertEqual(m.names("ボラ|生きもの図鑑\nコウテイペンギンの次に大きなペンギンです\n地方名はトドです\nオウサマペンギン1\nミズクラゲの仲間"), {"ボラ", "オウサマペンギン", "ミズクラゲ"})
 
+    def test_moves(self):
+        m = C.Matcher([{"name": n, "aliases": ""} for n in ("ラッコ", "メンダコ", "セイウチ", "ペンギン")])
+        t = lambda x: [(i["t"], i["s"]) for i in C.moves([{"d": "2026-12-01", "t": x, "u": "http://x/"}], m)]
+        self.assertEqual(t("12月7日より、9年ぶりにラッコを展示します"), [("in", ["ラッコ"])])
+        self.assertEqual(t("メンダコ展示終了のお知らせ"), [("out", ["メンダコ"])])
+        self.assertEqual(t("セイウチ「ウチオ」の死亡について"), [("bye", ["セイウチ"])])
+        self.assertEqual(t("ラッコグッズが登場! 展示再開記念"), [])
+        self.assertEqual(t("新エリアの展示を開始"), [])
+        self.assertEqual(t("ペンギンの展示を中止します(10/26更新:展示を再開しました)"), [("in", ["ペンギン"])])
+        self.assertEqual(C.tidy("新しい生き物たち 日 ペンギンのヒナ もっと見る"), "ペンギンのヒナ")
+        a = {"id": "a", "d": "2026-12-01", "t": "in", "s": ["ラッコ"], "x": "1", "u": ""}
+        self.assertEqual(C.add_moves([a], [{**a, "d": "2026-12-07", "x": "2"}]), [a])
+
+    def test_diff(self):
+        p = set("abcdef")
+        self.assertEqual(C.diff_holdings(set(), p, set(), p), (set(), set(), set()))
+        self.assertEqual(C.diff_holdings(p, p - {"a"} | {"g", "h"}, set(), p | {"g"}), ({"g"}, set(), {"a"}))
+        self.assertEqual(C.diff_holdings(p, p - {"a"}, {"a"}, p), (set(), {"a"}, set()))
+
     def test_reopen(self):
         mk = lambda: [{"status": "paused:2027-03-31", "note": "休館"}]
         self.assertEqual(C.reopen(mk(), "2027-03-31")[0], {"status": "paused", "note": "休館"})

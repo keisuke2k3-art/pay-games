@@ -136,6 +136,12 @@ def adult_price(text):
 DATE = re.compile(r"(20\d{2})\s*[./年-]\s*(\d{1,2})\s*[./月-]\s*(\d{1,2})")
 
 
+def tidy(t):
+    """見出しの前後に付く分類名や「もっと見る」を外す。"""
+    t = re.sub(r"^(?:(?:日|\([月火水木金土日]\)|ニュース|お知らせ|新着情報|生きもの情報|施設情報|展示情報|イベント情報|新しい生き物たち)\s+)+", "", t)
+    return re.sub(r"\s*(?:もっと見る|記事を読む|詳細はこちら)$", "", t).strip() or t
+
+
 def news(src, base, limit=5):
     """日付つきのリンクを新しい順に。見出しとURLだけを持ち、本文は持たない。"""
     found, seen = [], set()
@@ -160,7 +166,7 @@ def news(src, base, limit=5):
         if not url.startswith("http") or url in seen:
             continue
         seen.add(url)
-        found.append({"d": f"{y}-{mo:02d}-{da:02d}", "t": title[:80], "u": url})
+        found.append({"d": f"{y}-{mo:02d}-{da:02d}", "t": tidy(title)[:80], "u": url})
     found.sort(key=lambda x: x["d"], reverse=True)
     return found[:limit]
 
@@ -206,3 +212,57 @@ def reopen(aqs, today):
         else:
             a["status"] = st
     return aqs
+
+
+# お知らせの見出しから「生き物の動き」を拾う。上から順に当てる
+NOT_MOVE = re.compile(r"グッズ|福袋|写真展|映画|映像|講演|標本|販売|相関図|チケット|キャンペーン|パフォーマンス|誕生日|募集|クラウドファンディング|ぬいぐるみ|ワークショップ|ツアー|配布|の日(?![にのよか])")
+MOVE = [
+    ("bye", re.compile(r"死亡|亡くな|お別れ|永眠")),
+    ("out", re.compile(r"展示(?:を|は)?終了|終了しました.*展示|搬出|転出|旅立")),
+    ("pause", re.compile(r"展示(?:を|は)?(?:中止|休止|見合わせ)")),
+    ("baby", re.compile(r"赤ちゃん|誕生|ふ化|孵化|出産|妊娠|生まれ|産まれ|ヒナ")),
+    ("in", re.compile(r"展示(?:を|の)?(?:再開|開始|スタート)|再展示|初展示|展示(?:いたし|し)(?:ます|ました|ています)|お披露目|デビュー")),
+    ("come", re.compile(r"仲間入り|来園|来館しました|搬入")),
+]
+
+
+def moves(items, matcher):
+    """news() の結果から [{d, t:種類, s:[種名], x:見出し, u}]。台帳にある生き物の名前が見出しに無いものは拾わない。"""
+    out = []
+    for n in items:
+        if NOT_MOVE.search(n["t"]):
+            continue
+        if re.search(r"再開しました[)】]", n["t"]):  # 「中止します(追記: 再開しました)」
+            t = "in"
+        else:
+            t = next((k for k, rx in MOVE if rx.search(n["t"])), None)
+        names = sorted(matcher.find(n["t"])) if t else []
+        if names:
+            out.append({"d": n["d"], "t": t, "s": names, "x": n["t"], "u": n["u"]})
+    return out
+
+
+def add_moves(old, new, limit=600):
+    """同じ館・同じ生き物・同じ種類の動きが30日以内に続くとき(続報など)は、先に出たものだけ残す。"""
+    import datetime
+    day = lambda m: datetime.date.fromisoformat(m["d"])
+    out = []
+    for m in sorted(old + new, key=lambda m: m["d"]):
+        if any(o["id"] == m["id"] and o["t"] == m["t"] and set(o["s"]) & set(m["s"]) and (day(m) - day(o)).days <= 30 for o in out[-200:]):
+            continue
+        out.append(m)
+    return out[-limit:]
+
+
+def diff_holdings(prev, now, miss, known):
+    """生き物の紹介ページの前回と今回を比べる。(新しく載った名前, 2回続けて消えた名前, 次回に持ち越す1回目の消失)
+    台帳に足したばかりの種名と、サイトの作り直しらしい大きな変化は、動きとは数えない。"""
+    if not prev:
+        return set(), set(), set()
+    gone = {n for n in prev - now if n in miss}
+    first = prev - now - gone
+    new = {n for n in now - prev if n in known}
+    if len(new) > max(8, len(prev) // 2):
+        new = set()
+    shown = gone if len(gone) <= max(5, len(prev) // 3) else set()
+    return new, shown, first

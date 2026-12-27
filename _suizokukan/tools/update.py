@@ -139,7 +139,7 @@ def animals(start, matcher, cands):
 
 
 def one(aq, pages, fact, prev, matcher, deep, cands):
-    r = {k: prev[k] for k in ("hours", "adult", "news", "since") if k in prev}
+    r = {k: prev[k] for k in ("hours", "adult", "news", "since", "miss") if k in prev}
     errs, ok, holdings = [], 0, []
     if set(FIND) - {p["type"] for p in pages} and aq["url"]:
         # 見つけた場所は前回の結果に残し、読めなくなったら探し直す
@@ -160,7 +160,9 @@ def one(aq, pages, fact, prev, matcher, deep, cands):
             ok += 1
             text, _ = C.parse(src, final)
             if p["type"] == "news":
-                r["news"] = C.news(src, final) or r.get("news", [])
+                items = C.news(src, final, 30)
+                r["news"] = items[:5] or r.get("news", [])
+                r["_moves"] = C.moves(items, matcher)
             if p["type"] == "hours":
                 h = C.hours(text)
                 if h:
@@ -197,10 +199,23 @@ def main():
         pages.setdefault(p["id"], []).append(p)
     matcher = C.Matcher(C.read("species"))
     jobs = [a for a in C.reopen(C.read("aquariums"), TODAY) if a["status"] == "open" and (a["id"] in pages or a["url"]) and "x.com" not in a["url"] and (not only or a["id"] in only)]
-    new_h, cands = [], {}
+    new_h, cands, found_moves = [], {}, []
+    known = set(prev.get("known", []))
+    old_h = {}
+    for h in C.read("holdings"):
+        old_h.setdefault(h["id"], {})[h["species"]] = h
     live = dict(prev["aq"])
     with ThreadPoolExecutor(16) as ex:
         for i, r, h in ex.map(lambda a: one(a, pages.get(a["id"], []), facts.get(a["id"], {}), prev["aq"].get(a["id"], {}), matcher, deep, cands), jobs):
+            found_moves += [{"id": i, **m} for m in r.pop("_moves", [])]
+            if h and old_h.get(i):
+                src = {x["species"]: x["source"] for x in h}
+                auto = {n for n, x in old_h[i].items() if not x["seen"].startswith("manual")}
+                new, gone, first = C.diff_holdings(set(old_h[i]) if auto else set(), set(src) | set(old_h[i]) - auto, set(r.get("miss", [])), known)
+                found_moves += [{"id": i, "d": TODAY, "t": "add", "s": [n], "x": "", "u": src[n]} for n in sorted(new)]
+                found_moves += [{"id": i, "d": TODAY, "t": "gone", "s": [n], "x": "", "u": old_h[i][n]["source"]} for n in sorted(gone)]
+                h = h + [old_h[i][n] for n in sorted(first)]  # 1回見つからなかっただけなら、まだ消さない
+                r["miss"] = sorted(first)
             live[i] = r
             new_h += h
             print(i, "ok" if "err" not in r else r["err"], r.get("hours"), r.get("adult"), len(r.get("news", [])), len(h))
@@ -218,7 +233,7 @@ def main():
         C.write("candidates", ["name", "source"], sorted(old.values(), key=lambda c: c["name"]))
     if jobs and not any(r.get("checked") == TODAY for r in live.values()):
         sys.exit("1館も読めなかったので live.json は書き換えない")
-    json.dump({"updated": datetime.datetime.now(JST).isoformat(timespec="minutes"), "aq": live},
+    json.dump({"updated": datetime.datetime.now(JST).isoformat(timespec="minutes"), "moves": C.add_moves(prev.get("moves", []), found_moves), "known": [s["name"] for s in C.read("species")] if deep else sorted(known), "aq": live},
               open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
