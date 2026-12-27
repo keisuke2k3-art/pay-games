@@ -1,0 +1,42 @@
+# 全国水族館マップ: 毎朝、公式サイトから営業時間・料金・お知らせを読み直す。
+# 結果は main ではなく suizokukan-data ブランチに置き、公開ページがそこから読む。
+name: suizokukan-daily
+on:
+  schedule:
+    - cron: "17 20 * * *" # 日本時間 5:17
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: suizokukan-daily
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: 前回の結果を取り出す
+        run: |
+          mkdir -p /tmp/state
+          if git fetch --depth 1 origin suizokukan-data; then
+            git show FETCH_HEAD:live.json > /tmp/state/live.json || rm -f /tmp/state/live.json
+            if git show FETCH_HEAD:holdings.psv > /tmp/state/holdings.psv; then
+              grep '|manual' _suizokukan/data/holdings.psv > /tmp/manual.psv || true
+              (grep -v '|manual' /tmp/state/holdings.psv; cat /tmp/manual.psv) > _suizokukan/data/holdings.psv
+            fi
+          fi
+      - name: 公式サイトを読む(生き物の紹介ページは月曜と初回だけ)
+        run: |
+          deep=""
+          if [ "$(TZ=Asia/Tokyo date +%u)" = 1 ] || [ ! -s /tmp/state/holdings.psv ]; then deep="--animals"; fi
+          python3 _suizokukan/tools/update.py /tmp/state/live.json $deep
+      - name: データを作る
+        run: |
+          python3 _suizokukan/tools/build.py /tmp/state/live.json /tmp/dist
+          cp /tmp/dist/data.json /tmp/dist/suizokukan.sqlite _suizokukan/data/holdings.psv /tmp/state/
+      - name: suizokukan-data に置く
+        run: |
+          cd /tmp/state
+          git init -q -b suizokukan-data
+          git add live.json holdings.psv data.json suizokukan.sqlite
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "$(TZ=Asia/Tokyo date +%F) の更新"
+          git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" suizokukan-data

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全国水族館マップ | どの水族館に、なにがいる?</title>
+<meta name="description" content="日本全国{{COUNT}}館の水族館を地図で。会いたい生き物の名前から、いる水族館を探せます。営業時間・料金・お知らせを公式サイトで毎日確認。行った水族館にはスタンプを。">
+<link rel="canonical" href="https://keisuke2k3-art.github.io/pay-games/suizokukan/">
+<meta property="og:title" content="全国水族館マップ | どの水族館に、なにがいる?">
+<meta property="og:description" content="会いたい生き物の名前から、いる水族館を探せる地図。行った水族館にはスタンプを。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keisuke2k3-art.github.io/pay-games/suizokukan/">
+<meta property="og:image" content="https://keisuke2k3-art.github.io/pay-games/suizokukan/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){if(typeof location==="undefined"||!/github\.io$/.test(location.hostname))return;var me=false;try{me=localStorage.getItem("pay-me")==="1"}catch(e){}window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=g;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-YRLZTCPTSE";document.head.appendChild(s);g("js",new Date());var c={game:"suizokukan"};if(me)c.traffic_type="internal";g("config","G-YRLZTCPTSE",c)})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23124457'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ff7a45' stroke-width='5'/%3E%3Cpath d='M19 32q9-10 20 0l7-6v12l-7-6q-11 10-20 0' fill='%23ff7a45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{--sea:#124457;--sea2:#0d3546;--land:#c9d8d6;--land-line:#124457;--paper:#fff;--soft:#eef3f3;--ink:#12252d;--mute:#54676f;--line:#d3dedf;--stamp:#d4481b;--dot:#fff;--link:#0b6583;--hit:#ffd23f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#0a2530;--sea2:#071b24;--land:#3a5259;--land-line:#0a2530;--paper:#13242b;--soft:#1c3139;--ink:#e6eff0;--mute:#a0b4ba;--line:#2c444d;--stamp:#ff7a45;--link:#7cc9e4;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New","Hiragino Sans","BIZ UDPGothic","Yu Gothic UI","Noto Sans JP",sans-serif;display:grid;grid-template-columns:minmax(340px,410px) 1fr;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--hit);outline-offset:1px}
+#side{display:flex;flex-direction:column;height:100dvh;min-width:0;border-right:1px solid var(--line);position:relative}
+header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font-size:19px;font-weight:900;margin:0;line-height:1.3;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1 button{font-size:13px;font-weight:700;color:var(--stamp);white-space:nowrap;min-height:32px}
+.search{position:relative;margin-top:8px}
+#q{width:100%;height:46px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);padding:0 12px;font-size:16px}
+#sug{position:absolute;z-index:9;left:0;right:0;top:50px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 28px #0003;max-height:56vh;overflow:auto}
+#sug button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;min-height:44px;align-items:center;border-top:1px solid var(--line)}#sug button:first-child{border:0}
+#sug button.on,#sug button:hover{background:var(--soft)}#sug small{color:var(--mute);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:4px;padding:3px 9px;font-size:13px;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.row{display:flex;gap:6px;margin-top:8px}.row select{flex:1;min-width:0;height:36px;border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:0 6px;font-size:13px}
+#list{overflow:auto;flex:1;overscroll-behavior:contain}
+.sum{padding:9px 16px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;padding:10px 16px;border-top:1px solid var(--line);align-items:center}
+.it:hover{background:var(--soft)}.it b{font-weight:700;line-height:1.35}.it span{font-size:13px;color:var(--mute);grid-column:1}
+.st{grid-column:2;grid-row:1/3;width:38px;height:38px;border-radius:50%;border:2px solid var(--stamp);color:var(--stamp);display:grid;place-items:center;font-size:12px;font-weight:900;transform:rotate(-12deg);line-height:1}
+.wish{grid-column:2;grid-row:1/3;color:var(--mute);font-size:12px}
+.empty{padding:26px 16px;color:var(--mute)}
+#detail{position:absolute;inset:0;background:var(--paper);overflow:auto;z-index:20;padding:0 16px 40px;overscroll-behavior:contain}
+.bar{position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;margin:0 -16px;padding:4px 16px;border-bottom:1px solid var(--line);z-index:2}
+.bar button{min-height:44px;font-weight:700}
+h2{font-size:22px;font-weight:900;line-height:1.3;margin:16px 0 2px}h3{font-size:14px;margin:22px 0 6px;font-weight:900}
+.sub{color:var(--mute);font-size:13px;margin:0}
+.visit{display:flex;gap:8px;margin:14px 0 4px}.visit button{flex:1;min-height:48px;border:2px solid var(--ink);border-radius:6px;font-weight:700;text-align:center}
+.visit .go{border-color:var(--stamp);color:var(--stamp)}.visit .go:hover,.visit .go.on{background:var(--stamp);color:var(--paper)}.visit .on:not(.go){background:var(--ink);color:var(--paper)}
+.log{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;margin-top:6px}.log input{height:40px;border:1px solid var(--line);border-radius:4px;padding:0 8px;background:var(--paper);min-width:0}.log button{min-width:44px;min-height:40px;text-align:center;color:var(--mute)}
+dl{margin:14px 0 0;display:grid;grid-template-columns:5em 1fr;border-top:1px solid var(--line)}dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{font-weight:700;font-size:13px;padding-top:9px}dd small{color:var(--mute);display:block;font-size:12px}
+.warn{color:var(--stamp)!important;font-weight:700}
+.news{list-style:none;margin:0;padding:0}.news li{border-top:1px solid var(--line);padding:7px 0;font-size:14px}.news time{color:var(--mute);font-size:12px;display:block}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}.links a{min-height:32px;display:inline-flex;align-items:center}
+#map{position:relative;background:var(--sea);overflow:hidden;touch-action:none;height:100dvh;cursor:grab}#map.drag{cursor:grabbing}
+#map svg{width:100%;height:100%;display:block}
+.land path{fill:var(--land);stroke:var(--land-line);stroke-width:.8;vector-effect:non-scaling-stroke}.land path.on{fill:#f3f7f4}
+.d{cursor:pointer}.d .t{fill:transparent}.d .c{fill:var(--dot);stroke:var(--sea2);stroke-width:2}
+.d.v .c{fill:var(--stamp)}.d.off{opacity:.22;pointer-events:none}.d.hit .c{fill:var(--hit)}.d.hit.v .c{fill:var(--stamp);stroke:var(--hit);stroke-width:3}.d.sel .c{stroke:var(--hit);stroke-width:5}
+.d text{font-size:12px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;pointer-events:none}
+.zoom{position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:grid;gap:6px}.zoom button{width:44px;height:44px;background:var(--paper);border-radius:6px;text-align:center;font-size:20px;font-weight:700;color:var(--ink)}.zoom .all{font-size:12px}
+.key{position:absolute;left:12px;bottom:12px;color:#fff;font-size:12px;display:flex;gap:12px;pointer-events:none}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:#fff;vertical-align:-1px}.key .k2{background:var(--stamp)}.key .k3{background:var(--hit)}
+footer{padding:16px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}footer p{margin:0 0 6px}
+.pg{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:4px 0 12px}.pg i{display:block;height:100%;background:var(--stamp)}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.stamps button{border:2px solid var(--stamp);color:var(--stamp);border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;line-height:1.25;padding:10px}
+.stamps small{font-size:10px;font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tools button{border:1px solid var(--line);border-radius:4px;padding:0 12px;min-height:40px}
+#io{width:100%;height:110px;margin-top:8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font-size:12px}
+@media (max-width:820px){body{display:flex;flex-direction:column}#map{order:-1;height:40dvh;flex:none}#side{height:auto;flex:1;min-height:0;border:0}#detail{position:fixed;top:40dvh;padding-bottom:calc(40px + env(safe-area-inset-bottom))}#detail.full{top:0}header{padding-top:10px}h1{font-size:17px}#sug{max-height:38dvh}.key{display:none}body.typing #map{height:0}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .28s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:rotate(-12deg) scale(1.7);opacity:0}}}
+</style>
+</head>
+<body>
+<section id="side" aria-label="検索と一覧">
+  <header>
+    <h1>全国水族館マップ <button id="book"></button></h1>
+    <div class="search"><input id="q" type="search" autocomplete="off" placeholder="生き物・水族館・都道府県" aria-label="生き物・水族館・都道府県で探す" role="combobox" aria-expanded="false" aria-controls="sug"><div id="sug" role="listbox" hidden></div></div>
+    <div class="chips" id="picked"></div>
+    <div class="row">
+      <select id="grp" aria-label="生き物の仲間から選ぶ"></select>
+      <select id="vis" aria-label="訪問で絞る"><option value="">訪問ぜんぶ</option><option value="v">行った</option><option value="n">まだ</option><option value="w">行きたい</option></select>
+      <select id="kind" aria-label="施設の種類"><option value="">施設ぜんぶ</option><option value="aquarium">水族館</option><option value="small">小さな水族館</option><option value="zoo">動物園の中</option><option value="museum">博物館など</option></select>
+    </div>
+  </header>
+  <div id="list"></div>
+  <div id="detail" hidden></div>
+</section>
+<main id="map" aria-label="地図"><svg><g class="land"></g><g id="dots"></g></svg>
+  <div class="key"><span><i></i>水族館</span><span><i class="k2"></i>行った</span><span id="k3" hidden><i class="k3"></i>条件に合う</span></div>
+  <div class="zoom"><button data-z="in" aria-label="拡大">+</button><button data-z="out" aria-label="縮小">−</button><button data-z="all" class="all" aria-label="全国を表示">全国</button></div>
+</main>
+<script>
+"use strict";
+let D=/*DATA*/null;const MAP=/*MAP*/null;
+const LIVE="https://raw.githubusercontent.com/keisuke2k3-art/pay-games/suizokukan-data/data.json";
+const PREF="北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県".split(" ");
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const href=u=>/^https?:\/\//.test(u||"")?esc(u):"#";
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s・]/g,"");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const md=s=>s?(+s.slice(5,7))+"/"+(+s.slice(8,10)):"";
+
+/* 訪問の記録(この端末の中だけ) */
+const KEY="suizokukan-v1";let R={};
+try{R=clean(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function clean(o){const r={};if(o&&typeof o==="object")for(const k of Object.keys(o)){if(!/^[a-z0-9-]+$/.test(k))continue;const e=o[k]||{};
+  const v=(Array.isArray(e.v)?e.v:[]).filter(x=>x&&typeof x==="object").map(x=>({d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:"",m:String(x.m||"").slice(0,200)}));
+  if(v.length||e.w)r[k]={v,w:e.w?1:0}}return r}
+function save(){for(const k in R)if(!R[k].v.length&&!R[k].w)delete R[k];try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+const been=id=>!!(R[id]&&R[id].v.length),wish=id=>!!(R[id]&&R[id].w);
+
+/* 絞り込み */
+const F={sp:[],any:"",pref:"",grp:"",vis:"",kind:"",near:null};let byId,sel=null,view=null;
+function index(){byId=new Map(D.aq.map(a=>[a.id,a]));D.aq.forEach(a=>{a.set=new Set(a.s);a.key=norm(a.n+a.p+a.c)});D.cnt=D.species.map((_,i)=>D.aq.reduce((n,a)=>n+a.set.has(i),0))}
+const active=()=>F.sp.length||F.any||F.pref||F.grp!==""||F.vis||F.kind;
+function match(a){return F.sp.every(i=>a.set.has(i))&&(!F.any||a.s.some(i=>D.species[i][0].includes(F.any)))&&(!F.pref||a.p===F.pref)&&(F.grp===""||a.s.some(i=>D.species[i][1]===+F.grp))&&(!F.kind||a.k===F.kind)&&(!F.vis||(F.vis==="v"?been(a.id):F.vis==="n"?!been(a.id):wish(a.id)))}
+const dist=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*r*Math.cos((a.la+b.la)/2*r),y=(b.la-a.la)*r;return Math.hypot(x,y)*6371};
+function line(a){if(a.off)return a.p+" "+a.c+"・休館中";const p=[a.p+(a.c&&a.c!==a.p?" "+a.c:"")];if(F.near)p.push("約"+Math.round(dist(F.near,a))+"km");else if(a.a!=null)p.push(a.a?"大人 "+a.a.toLocaleString()+"円":"無料");return p.join("・")}
+function render(){
+  const hit=D.aq.filter(match);if(F.near)hit.sort((a,b)=>dist(F.near,a)-dist(F.near,b));
+  const n=D.aq.filter(a=>been(a.id)).length;$("#book").textContent="スタンプ帳 "+n+"/"+D.aq.length;
+  $("#picked").innerHTML=F.sp.map(i=>`<button class="chip on" data-un="${i}">${esc(D.species[i][0])} ×</button>`).join("")+(F.any?`<button class="chip on" data-un="a">${esc(F.any)}のなかま ×</button>`:"")+(F.pref?`<button class="chip on" data-un="p">${esc(F.pref)} ×</button>`:"");
+  $("#picked").hidden=!F.sp.length&&!F.pref&&!F.any;
+  $("#list").innerHTML=`<div class="sum"><span>${active()?hit.length+"館が当てはまる":"全"+D.aq.length+"館"}</span><button class="chip${F.near?" on":""}" id="near">近い順</button></div>`+
+   (hit.length?hit.map(a=>`<button class="it" data-id="${a.id}"><b>${esc(a.n)}</b><span>${esc(line(a))}</span>${been(a.id)?`<i class="st" style="font-style:normal">${md(R[a.id].v.at(-1).d)||"済"}</i>`:wish(a.id)?`<i class="wish" style="font-style:normal">行きたい</i>`:""}</button>`).join(""):`<div class="empty">当てはまる水族館がありません。<br>${F.sp.length>1?"生き物をひとつ減らすと見つかるかもしれません。":"条件をゆるめてみてください。"}</div>`)+
+   `<footer><p>生き物は、各館の公式サイトの紹介ページに名前があったものです。いまは展示していないことも、載っていない生き物がいることもあります。</p><p>営業時間と料金は変わります。出かける前に公式サイトで確かめてください。</p><p>${D.updated?"最終更新 "+esc(D.updated.slice(0,16).replace("T"," "))+"。":""}訪問の記録はこの端末の中だけに保存されます。</p><p>地図: 国土地理院「地球地図日本」をもとに作成(<a href="https://github.com/dannyhenri/jpn-atlas" target="_blank" rel="noopener">jpn-atlas</a>)。</p><p><a href="../">PAY games</a></p></footer>`;
+  const act=!!active();$("#k3").hidden=!act;
+  for(const a of D.aq){const m=match(a);a.el.setAttribute("class","d"+(been(a.id)?" v":"")+(act?(m?" hit":" off"):"")+(sel===a.id?" sel":""))}
+  document.querySelectorAll(".land path").forEach(p=>p.classList.toggle("on",p.dataset.p===F.pref));
+}
+
+/* 地図 */
+const svg=$("#map svg"),land=$(".land"),dots=$("#dots");let T={k:1,x:0,y:0};
+for(const id in MAP){const p=document.createElementNS(NS,"path");p.setAttribute("d",MAP[id]);p.dataset.p=PREF[+id-1];land.append(p)}
+function mkDots(){dots.textContent="";for(const a of [...D.aq].sort((a,b)=>(a.k==="aquarium")-(b.k==="aquarium"))){const g=document.createElementNS(NS,"g");g.innerHTML=`<circle class="t" r="15"/><circle class="c" r="${a.k==="aquarium"?6.5:4.5}"/><text x="11" y="4"></text>`;g.dataset.id=a.id;g.setAttribute("class","d");const t=document.createElementNS(NS,"title");t.textContent=a.n;g.prepend(t);a.el=g;a.tx=g.querySelector("text");dots.append(g)}}
+function place(){
+  land.setAttribute("transform",`translate(${T.x} ${T.y}) scale(${T.k})`);
+  const w=svg.clientWidth,h=svg.clientHeight,o=svg.getBoundingClientRect(),z=$(".zoom").getBoundingClientRect(),boxes=[[z.left-o.left-4,z.top-o.top-4,z.right-o.left,z.bottom-o.top]];const act=active();
+  // 同じ市の館は座標が重なるので、少しずらして並べる
+  const used=new Map();
+  for(const a of D.aq){const key=a.x+","+a.y,n=used.get(key)||0;used.set(key,n+1);const r=n?14:0,t=n*2.4;a.sx=a.x*T.k+T.x+r*Math.cos(t);a.sy=a.y*T.k+T.y+r*Math.sin(t);a.el.setAttribute("transform",`translate(${a.sx.toFixed(1)} ${a.sy.toFixed(1)})`)}
+  const pri=[...D.aq].sort((a,b)=>(b.id===sel)-(a.id===sel)||(act?match(b)-match(a):0)||(b.k==="aquarium")-(a.k==="aquarium"));
+  for(const a of pri){let s="";if(a.sx>0&&a.sx<w&&a.sy>0&&a.sy<h&&(T.k>=fitK*2.6||a.id===sel||(act&&match(a)&&hitCount()<=14))&&(!act||match(a)||a.id===sel)){const L=a.n.length*12.2+14,left=a.sx+L>w-4&&a.sx-L>4,b=left?[a.sx-L,a.sy-9,a.sx-8,a.sy+9]:[a.sx+8,a.sy-9,a.sx+L,a.sy+9];a.tx.setAttribute("x",left?-11:11);a.tx.setAttribute("text-anchor",left?"end":"start");if(a.id===sel||!boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1])){boxes.push(b);s=a.n}}if(a.tx.textContent!==s)a.tx.textContent=s}
+}
+let hc=0;const hitCount=()=>hc;let fitK=1;
+function fit(list,pad=50,max=1e9){const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h||!list.length)return;const xs=list.map(a=>a.x),ys=list.map(a=>a.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const k=Math.min(max,(w-pad*2)/Math.max(x1-x0,1),(h-pad*2)/Math.max(y1-y0,1));T={k,x:w/2-k*(x0+x1)/2,y:h/2-k*(y0+y1)/2};place()}
+const all=()=>{fit(D.aq.filter(a=>a.c!=="小笠原村"),28);fitK=T.k;place()};
+function zoom(f,cx,cy){const k=Math.max(fitK*.7,Math.min(fitK*60,T.k*f));f=k/T.k;T={k,x:cx-(cx-T.x)*f,y:cy-(cy-T.y)*f};place()}
+function reveal(a){const w=svg.clientWidth,h=svg.clientHeight,k=Math.max(T.k,fitK*3.2);T={k,x:w/2-a.x*k,y:h/2-a.y*k};place()}
+const pt=new Map();let moved=0,last=null;const mapEl=$("#map");
+mapEl.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+svg.addEventListener("pointerdown",e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)moved=0;last=null});
+addEventListener("pointermove",e=>{if(!pt.has(e.pointerId))return;const o=pt.get(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pt.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>5){mapEl.classList.add("drag");T.x+=dx;T.y+=dy;place()}}
+  else{const [a,b]=[...pt.values()],r=svg.getBoundingClientRect(),c=[(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,Math.hypot(a[0]-b[0],a[1]-b[1])];if(last){T.x+=c[0]-last[0];T.y+=c[1]-last[1];zoom(c[2]/last[2],c[0],c[1])}last=c;moved=99}});
+for(const ev of ["pointerup","pointercancel"])addEventListener(ev,e=>{pt.delete(e.pointerId);last=null;if(!pt.size)mapEl.classList.remove("drag")});
+svg.addEventListener("click",e=>{if(moved>5)return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  let best=null,bd=20;for(const a of D.aq){if(active()&&!match(a))continue;const d=Math.hypot(a.sx-x,a.sy-y);if(d<bd){bd=d;best=a}}
+  if(best)return open(best.id,false);
+  const p=e.target.closest("path[data-p]");if(p){F.pref=F.pref===p.dataset.p?"":p.dataset.p;close();change(true)}});
+document.querySelector(".zoom").addEventListener("click",e=>{const z=e.target.dataset.z;if(z==="all")all();else if(z)zoom(z==="in"?1.7:1/1.7,svg.clientWidth/2,svg.clientHeight/2)});
+new ResizeObserver(()=>{if(view==="user"){place();return}all();view="user"}).observe(svg);
+
+function change(move){const h=D.aq.filter(match);hc=h.length;render();if(move&&active()&&h.length)fit(h.filter(a=>h.length===1||a.c!=="小笠原村"),70,fitK*7);else if(move)all();else place()}
+
+/* 詳細 */
+function facts(a){
+  if(a.off)return `<dl><dt>営業</dt><dd class="warn">${esc(a.note)}</dd></dl>`;
+  const l=a.live||{},ck=l.checked||a.ck,rows=[],src=u=>u?` <a href="${href(u)}" target="_blank" rel="noopener">公式</a>`:"";
+  const state=(ok,key)=>{if(ok===false)return `<small class="warn">公式サイトの表示が変わっています。確かめてください</small>`;const c=ok?l.checked:a.ck;return c?`<small>${md(c)} 公式サイトで確認</small>`:""};
+  if(a.h)rows.push(["営業時間",esc(a.h)+src(a.sh)+state(l.hours_ok)]);
+  else if(l.hours)rows.push(["営業時間",esc(l.hours.slice(0,3).join(" / "))+src(a.pg?.hours)+`<small>${md(ck)} 公式サイトの記載から自動で取得。日によって違います</small>`]);
+  else rows.push(["営業時間",`<a href="${href(a.pg?.hours||a.u)}" target="_blank" rel="noopener">公式サイトで確かめる</a>`]);
+  if(a.cl)rows.push(["休み",esc(a.cl)]);
+  if(a.a!=null)rows.push(["料金",(a.a?"大人 "+a.a.toLocaleString()+"円":"無料")+(a.ch?"<br>"+esc(a.ch):"")+(a.pn?`<small>${esc(a.pn)}</small>`:"")+src(a.sp)+state(l.price_ok)]);
+  else if(l.adult!=null)rows.push(["料金","大人 "+l.adult.toLocaleString()+"円"+src(a.pg?.price)+`<small>${md(ck)} 公式サイトの記載から自動で取得</small>`]);
+  else rows.push(["料金",`<a href="${href(a.pg?.price||a.u)}" target="_blank" rel="noopener">公式サイトで確かめる</a>`]);
+  if(a.note)rows.push(["メモ",esc(a.note)]);if(a.rough)rows.push(["地図","おおよその位置です"]);
+  return "<dl>"+rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")+"</dl>"}
+function open(id,move=true){const a=byId.get(id);if(!a)return;sel=id;const el=$("#detail"),gs={};a.s.forEach(i=>(gs[D.species[i][1]]??=[]).push(i));
+  const v=R[id]?.v||[];
+  el.className="";el.innerHTML=`<div class="bar"><button data-close>← 一覧</button></div><h2>${esc(a.n)}</h2><p class="sub">${esc(a.p+" "+a.c)}</p>
+  <div class="visit"><button class="go${v.length?" on":""}" data-visit>${v.length?"また行った":"行った"}</button><button data-wish class="${wish(id)?"on":""}">行きたい</button></div>
+  <div id="logs">${v.map((x,i)=>`<div class="log" data-i="${i}"><input type="date" value="${esc(x.d)}" max="${today()}" aria-label="訪問日"><input type="text" value="${esc(x.m)}" placeholder="ひとこと" maxlength="200" aria-label="ひとこと"><button data-del aria-label="この記録を消す">消す</button></div>`).join("")}</div>
+  ${facts(a)}
+  ${a.live?.news?.length?`<h3>お知らせ</h3><ul class="news">${a.live.news.map(n=>`<li><time>${esc(n.d.replaceAll("-","/"))}</time><a href="${href(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a></li>`).join("")}</ul>`:""}
+  <h3>ここにいる生き物${a.s.length?" "+a.s.length:""}</h3>${a.s.length?Object.keys(gs).map(g=>`<p class="sub">${esc(D.groups[g])}</p><div class="chips" style="margin:4px 0 12px">${gs[g].map(i=>`<button class="chip${F.sp.includes(i)?" on":""}" data-sp="${i}">${esc(D.species[i][0])}</button>`).join("")}</div>`).join("")+`<p class="sub">${a.sch?esc(a.sch.replaceAll("-","/"))+" 公式サイトの紹介ページから":""}</p>`:`<p class="sub">公式サイトに一覧が見つかっていません。</p>`}
+  <div class="links">${a.u?`<a href="${href(a.u)}" target="_blank" rel="noopener">公式サイト</a>`:""}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.n+" "+a.p+a.c)}" target="_blank" rel="noopener">Googleマップで開く</a></div>`;
+  el.hidden=false;el.scrollTop=0;render();if(move)reveal(a);else place();if(window.gtag)gtag("event","aquarium_open",{aquarium:id})}
+function close(){sel=null;$("#detail").hidden=true}
+function book(){sel=null;const v=D.aq.filter(a=>been(a.id)).sort((a,b)=>(R[b.id].v.at(-1).d).localeCompare(R[a.id].v.at(-1).d)),ps=new Set(v.map(a=>a.p)),pall=new Set(D.aq.map(a=>a.p)),el=$("#detail");
+  el.className="full";el.innerHTML=`<div class="bar"><button data-close>← 一覧</button></div><h2>スタンプ帳</h2>
+  <h3>水族館 ${v.length} / ${D.aq.length}</h3><div class="pg"><i style="width:${v.length/D.aq.length*100}%"></i></div><h3>都道府県 ${ps.size} / ${pall.size}</h3><div class="pg"><i style="width:${ps.size/pall.size*100}%"></i></div>
+  ${v.length?`<div class="stamps">${v.map(a=>`<button data-open="${a.id}">${esc(a.n)}<small>${esc(R[a.id].v.at(-1).d.replaceAll("-","."))}</small></button>`).join("")}</div>`:`<p class="sub">水族館のページで「行った」を押すと、ここにスタンプがたまります。</p>`}
+  <h3>記録の控え</h3><p class="sub">記録はこの端末の中だけにあります。機種変更の前に控えを取ってください。</p><div class="tools"><button data-out>控えを出す</button><button data-in>控えから戻す</button></div><textarea id="io" hidden aria-label="控えの文字列"></textarea><p class="sub" id="iom" role="status"></p>`;el.hidden=false;el.scrollTop=0;render()}
+$("#book").onclick=book;
+$("#detail").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if("close" in d){close();change(false)}
+  else if("visit" in d){(R[sel]??={v:[],w:0}).v.push({d:today(),m:""});R[sel].w=0;save();const s=$("#detail").scrollTop;open(sel,false);$("#detail").scrollTop=s;if(window.gtag)gtag("event","aquarium_visit",{aquarium:sel})}
+  else if("wish" in d){const r=R[sel]??={v:[],w:0};r.w=r.w?0:1;save();open(sel,false)}
+  else if("del" in d){R[sel].v.splice(+b.parentNode.dataset.i,1);save();open(sel,false)}
+  else if(d.sp){const i=+d.sp;F.sp=F.sp.includes(i)?F.sp.filter(x=>x!==i):[i];close();change(true)}
+  else if(d.open)open(d.open);
+  else if("out" in d){const t=$("#io");t.hidden=false;t.value=JSON.stringify(R);t.select();navigator.clipboard?.writeText(t.value).then(()=>$("#iom").textContent="コピーしました。メモ帳などに貼って残してください。",()=>$("#iom").textContent="この文字列をコピーして残してください。")}
+  else if("in" in d){const t=$("#io");if(t.hidden||!t.value.trim()){t.hidden=false;t.value="";t.focus();$("#iom").textContent="控えの文字列を貼って、もう一度「控えから戻す」を押してください。";return}
+    try{const n=clean(JSON.parse(t.value));for(const k in n){const o=R[k]??={v:[],w:0};for(const x of n[k].v)if(!o.v.some(y=>y.d===x.d&&y.m===x.m))o.v.push(x);o.v.sort((a,b)=>a.d.localeCompare(b.d));o.w=o.w||n[k].w}save();book();$("#iom").textContent="戻しました。"}catch(_){$("#iom").textContent="読み取れませんでした。控えの文字列をそのまま貼ってください。"}}});
+$("#detail").addEventListener("change",e=>{const l=e.target.closest(".log");if(!l)return;const r=R[sel].v[+l.dataset.i];if(e.target.type==="date")r.d=e.target.value;else r.m=e.target.value;save();render()});
+$("#list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id)return open(b.dataset.id);
+  if(b.id==="near"){if(F.near){F.near=null;return change(false)}b.textContent="現在地を確認中";const ng=()=>{b.textContent="現在地が使えません"};if(!navigator.geolocation)return ng();navigator.geolocation.getCurrentPosition(p=>{F.near={la:p.coords.latitude,lo:p.coords.longitude};change(false);$("#list").scrollTop=0},ng,{timeout:9000})}});
+$("#picked").addEventListener("click",e=>{const u=e.target.dataset.un;if(u===undefined)return;if(u==="p")F.pref="";else if(u==="a")F.any="";else F.sp=F.sp.filter(i=>i!==+u);change(true)});
+for(const k of ["grp","vis","kind"])$("#"+k).onchange=e=>{F[k]=e.target.value;change(true)};
+
+/* 検索 */
+const q=$("#q"),sug=$("#sug");let S=[],on=-1;
+function suggest(){const t=norm(q.value);on=-1;if(!t){S=[];sug.hidden=true;q.setAttribute("aria-expanded","false");return}
+  const sp=D.species.map((s,i)=>({i,s})).filter(({s,i})=>D.cnt[i]&&(norm(s[0]).includes(t)||norm(s[2]).includes(t))).sort((a,b)=>(norm(b.s[0]).startsWith(t)-norm(a.s[0]).startsWith(t))||D.cnt[b.i]-D.cnt[a.i]).slice(0,12).map(({s,i})=>({n:s[0],h:`<span>${esc(s[0])}</span><small>${D.cnt[i]}館</small>`,go(){if(!F.sp.includes(i))F.sp.push(i);close();change(true)}}));
+  const k=norm(q.value),fam=sp.filter(x=>x.n.endsWith(k));
+  if(k.length>1&&fam.length>1){const c=D.aq.filter(a=>a.s.some(i=>D.species[i][0].includes(k))).length;sp.splice(0,sp.length,...sp.filter(x=>x.n!==k));sp.unshift({h:`<span>${esc(k)}のなかま ぜんぶ</span><small>${c}館</small>`,go(){F.any=k;close();change(true)}})}
+  const pr=PREF.filter(p=>norm(p).includes(t)).slice(0,3).map(p=>({h:`<span>${p}</span><small>${D.aq.filter(a=>a.p===p).length}館</small>`,go(){F.pref=p;close();change(true)}}));
+  const aq=D.aq.filter(a=>a.key.includes(t)).slice(0,10).map(a=>({h:`<span>${esc(a.n)}</span><small>${esc(a.p)}</small>`,go(){open(a.id)}}));
+  S=[...pr,...sp,...aq];sug.innerHTML=S.length?S.map((s,i)=>`<button role="option" data-i="${i}">${s.h}</button>`).join(""):`<div class="empty">「${esc(q.value)}」は見つかりません。</div>`;sug.hidden=false;q.setAttribute("aria-expanded","true")}
+function pick(i){const s=S[i];if(!s)return;q.value="";suggest();q.blur();document.body.classList.remove("typing");s.go()}
+q.oninput=suggest;q.onfocus=()=>{document.body.classList.add("typing");suggest()};q.onblur=()=>setTimeout(()=>{document.body.classList.remove("typing");sug.hidden=true},180);
+q.onkeydown=e=>{if(e.isComposing)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();on=(on+(e.key==="ArrowDown"?1:-1)+S.length)%(S.length||1);[...sug.children].forEach((b,i)=>b.classList.toggle("on",i===on));sug.children[on]?.scrollIntoView({block:"nearest"})}else if(e.key==="Enter")pick(Math.max(on,0));else if(e.key==="Escape"){q.value="";suggest()}};
+sug.addEventListener("pointerdown",e=>e.preventDefault());sug.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+
+function start(){index();mkDots();const g=$("#grp"),c=D.groups.map((_,i)=>D.aq.filter(a=>a.s.some(s=>D.species[s][1]===i)).length);g.innerHTML='<option value="">生き物ぜんぶ</option>'+D.groups.map((n,i)=>c[i]?`<option value="${i}">${esc(n)} ${c[i]}館</option>`:"").join("");g.value=F.grp;change(false)}
+start();
+/* 毎日の更新分。読めなければ埋め込みのまま使う */
+if(/github\.io$/.test(location.hostname))fetch(LIVE,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(n=>{if(!n||!Array.isArray(n.aq)||!n.aq.length||!(n.updated>D.updated))return;const names=F.sp.map(i=>D.species[i][0]);D=n;F.sp=names.map(x=>D.species.findIndex(s=>s[0]===x)).filter(i=>i>=0);const s=sel;start();if(s&&byId.has(s))open(s,false)}).catch(()=>{});
+</script>
+</body>
+</html>
