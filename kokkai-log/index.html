@@ -481,7 +481,7 @@ function vPeople(){
       ${opt("f-party","政党",parties,F.party)}
       ${opt("f-age","年代",[["20","20代"],["30","30代"],["40","40代"],["50","50代"],["60","60代"],["70","70歳以上"]],F.age)}
       ${opt("f-times","当選回数",[["1","1回"],["2","2〜3回"],["4","4〜6回"],["7","7回以上"]],F.times)}
-      ${opt("f-funds","政治資金(2024年)",[["1","金額を確認できる議員"],["2","関係団体の届出がある議員"]],F.funds)}
+      ${opt("f-funds","政治資金(2025年)",[["1","金額を確認できる議員"],["2","関係団体の届出がある議員"]],F.funds)}
     </div>
     ${any?`<button class="btn txt" style="align-self:flex-start" data-act="pclear">条件をすべて外す</button>`:""}
     <div id="phits">${peopleHits()}</div>`;
@@ -591,7 +591,7 @@ function fundsHTML(p){
   const M=DB.funds.meta, Y=M.year, L=(DB.funds.p[p.id]||[]).slice().sort((a,b)=>(b.f?b.f.iy:-1)-(a.f?a.f.iy:-1));
   const links=`<div class="fsrc"><a href="${esc(M.source)}" target="_blank" rel="noopener">総務省の公表ページ(${Y}年分)</a><a href="https://www.soumu.go.jp/senkyo/senkyo_s/links/senkan/index.html" target="_blank" rel="noopener">都道府県の選挙管理委員会</a></div>`;
   const what=`<details class="more"><summary>政治資金収支報告書とは</summary><p class="note">政治団体が、1年間に集めたお金と使ったお金を届け出る書類です。議員の関係政治団体(議員本人が代表の団体や、議員を支援する後援会など)は、領収書の確認など、ほかの団体より細かいルールがあります。ここでは総務省が公表した原本(紙の画像)から、収支の表の数字を読み取って載せています。</p></details>`;
-  const legend=`<p class="legend">出典:総務省「政治資金収支報告書」${esc(M.label)}。総務大臣に届け出た国会議員関係政治団体だけを載せています。都道府県の選挙管理委員会に届け出た団体(地元の政党支部や後援会の多く)は含みません。数字は原本の画像から読み取り、報告書の中の合計がすべて合うことを確かめたものだけを載せています。同じ議員の団体どうしでお金をやりとりしていることがあるため、団体の金額は足し合わせていません。</p>`;
+  const legend=`<p class="legend">出典:総務省「政治資金収支報告書」${esc(M.label)}。総務大臣に届け出た国会議員関係政治団体だけを載せています。都道府県の選挙管理委員会に届け出た団体(地元の政党支部や後援会の多く)は含みません。数字は原本の画像から読み取り、報告書の中の合計がすべて合うことを確かめたものだけを載せています。手書きで訂正された報告書は、訂正後の数字です。同じ議員の団体どうしでお金をやりとりしていることがあるため、団体の金額は足し合わせていません。</p>`;
   if(!L.length) return `<div class="sec"><h3>政治資金(${Y}年分)</h3><div class="panel"><p class="empty">${Y}年分の総務大臣届出分に、この議員の関係政治団体はありません。</p>
     <p class="note">都道府県の選挙管理委員会に届け出ている団体は、ここには入っていません。${Y+1}年以降に初当選した議員も、まだ載っていません。</p>${links}</div>${legend}</div>`;
   return `<div class="sec"><h3>政治資金(${Y}年分)</h3><div class="panel">
