@@ -16,7 +16,7 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 TODAY = datetime.datetime.now(JST).date().isoformat()
 MAX_ANIMAL_PAGES = 80
 # 生き物の紹介ではないページ(売店のメニューや関連団体の紹介に出る名前を拾わないため)
-NOT_ANIMAL = re.compile(r"shop|cafe|restaurant|menu|goods|company|recruit|sponsor|diary|blog|link|news|access|faq|privacy|policy|schedule|research|event|ticket|price|guide/|contact|onboard|sitemap|calendar", re.I)
+NOT_ANIMAL = re.compile(r"shop|cafe|restaurant|menu|goods|company|recruit|sponsor|diary|blog|link|news|access|faq|privacy|policy|schedule|research|study|event|ticket|price|guide/|contact|onboard|sitemap|calendar", re.I)
 
 
 class Site:
@@ -101,8 +101,13 @@ def discover(home):
 def animals(start, matcher, cands):
     """生き物紹介の一覧と、その下の階層のページから名前を拾う。{種名: 見つけたURL}
     台帳に無いカタカナ名のリンクは cands に貯める(species.psv に足す候補)。"""
+    # #zukan は「これまで飼育した生き物」の図鑑の印(build.py が使う)。読み方は変わらない
+    start = start.replace("#zukan", "")
     if start.endswith("#only"):  # 下の階層が一般の図鑑(その館にいない生き物も載る)になっている館は、一覧の1ページだけ読む
-        return {n: start[:-5] for n in matcher.names(C.parse(*get(start[:-5]))[0])}
+        url = start[:-5]
+        if "List.jsp" in url:  # 一覧を JSON で配っている館(うみの杜・うみがたり)
+            return {n: url for n in matcher.names("\n".join(x["heading"] for x in json.loads(get(url, xml=True)[0])))}
+        return {n: url for n in matcher.names(C.parse(*get(url))[0])}
     base = urlsplit(start)
     folder = base.path.rsplit("/", 1)[0] + "/"
     queue, seen, found = [start], {start}, {}
@@ -149,12 +154,13 @@ def one(aq, pages, fact, prev, matcher, deep, cands):
             pages = pages + [{"type": k, "url": u} for k, u in pg.items() if k not in {p["type"] for p in pages}]
         except Exception as e:
             errs.append(f"top: {type(e).__name__} {e}"[:120])
-    for p in pages:
+    for p in sorted(pages, key=lambda p: "#zukan" in p["url"]):  # いまいる生き物のページを、図鑑より先に読む
         if p["type"] == "animals" and not deep:
             continue
         try:
             if p["type"] == "animals":
-                holdings += [{"id": aq["id"], "species": n, "source": u, "seen": TODAY} for n, u in sorted(animals(p["url"], matcher, cands).items())]
+                got = {h["species"] for h in holdings}
+                holdings += [{"id": aq["id"], "species": n, "source": u, "seen": TODAY, "zukan": "#zukan" in p["url"]} for n, u in sorted(animals(p["url"], matcher, cands).items()) if n not in got]
                 continue
             src, final = get(p["url"])
             ok += 1
@@ -210,10 +216,12 @@ def main():
             found_moves += [{"id": i, **m} for m in r.pop("_moves", [])]
             if h and old_h.get(i):
                 src = {x["species"]: x["source"] for x in h}
+                zukan = {x["species"] for x in h if x["zukan"]}  # 図鑑の増減は、来た・いなくなったとは数えない
+                zbase = [p["url"].split("#")[0].rsplit("/", 1)[0] + "/" for p in pages.get(i, []) if "#zukan" in p["url"]]
                 auto = {n for n, x in old_h[i].items() if not x["seen"].startswith("manual")}
                 new, gone, first = C.diff_holdings(set(old_h[i]) if auto else set(), set(src) | set(old_h[i]) - auto, set(r.get("miss", [])), known)
-                found_moves += [{"id": i, "d": TODAY, "t": "add", "s": [n], "x": "", "u": src[n]} for n in sorted(new)]
-                found_moves += [{"id": i, "d": TODAY, "t": "gone", "s": [n], "x": "", "u": old_h[i][n]["source"]} for n in sorted(gone)]
+                found_moves += [{"id": i, "d": TODAY, "t": "add", "s": [n], "x": "", "u": src[n]} for n in sorted(new - zukan)]
+                found_moves += [{"id": i, "d": TODAY, "t": "gone", "s": [n], "x": "", "u": old_h[i][n]["source"]} for n in sorted(gone) if n not in zukan and not any(old_h[i][n]["source"].startswith(z) for z in zbase)]
                 h = h + [old_h[i][n] for n in sorted(first)]  # 1回見つからなかっただけなら、まだ消さない
                 r["miss"] = sorted(first)
             live[i] = r

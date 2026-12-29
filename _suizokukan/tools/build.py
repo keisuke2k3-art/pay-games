@@ -30,18 +30,22 @@ def load(live_path):
     aqs, species = C.reopen(C.read("aquariums"), today), C.read("species")
     facts = {f["id"]: f for f in C.read("facts")}
     coords = {c["id"]: c for c in C.read("coords")}
-    pages, held = {}, {}
+    pages, held, zukan = {}, {}, {}
     ids, names = {a["id"] for a in aqs}, {s["name"] for s in species}
     if len(ids) != len(aqs) or len(names) != len(species):
         raise ValueError("id か種名が重複しています")
     if any(not s["kind"] for s in species):
         raise ValueError("species.psv の kind(細かい分類)が空の行があります")
     for p in C.read("pages"):
-        pages.setdefault(p["id"], {})[p["type"]] = p["url"]
+        url, _, marks = p["url"].partition("#")
+        if "zukan" in marks:  # 「これまで飼育した生き物」の図鑑。ここだけに載る名前は「いる」と言い切らない
+            zukan.setdefault(p["id"], []).append(url.rsplit("/", 1)[0] + "/")
+        pages.setdefault(p["id"], {}).setdefault(p["type"], p["url"].replace("#only", "").replace("#zukan", ""))
     for h in C.read("holdings"):
         if h["species"] not in names:  # 台帳の名前を直したあとも毎日の更新は止めない
             print("species.psv に無い種名を飛ばす:", h["id"], h["species"])
             continue
+        h["zukan"] = any(h["source"].startswith(u) for u in zukan.get(h["id"], []))
         held.setdefault(h["id"], {})[h["species"]] = h
     for label, keys in (("facts", facts), ("coords", coords), ("pages", pages), ("holdings", held)):
         if set(keys) - ids:
@@ -73,7 +77,7 @@ def main():
             "h": f.get("hours"), "cl": f.get("closed"), "a": int(f["adult"]) if f.get("adult") else None, "ch": f.get("child"), "pn": f.get("price_note"),
             "sh": f.get("source_hours"), "sp": f.get("source_price"), "ck": f.get("checked"),
             "pg": {**l.pop("pg", {}), **pages.get(a["id"], {})}, "sch": max((h["seen"].replace("manual ", "") for h in hs.values()), default=None),
-            "s": sorted(order[n] for n in hs), "live": {k: v for k, v in l.items() if k != "miss"} or None}.items() if v not in (None, "", 0, []) or k in ("a", "s")})
+            "s": sorted(order[n] for n, h in hs.items() if not h["zukan"]), "z": sorted(order[n] for n, h in hs.items() if h["zukan"]), "live": {k: v for k, v in l.items() if k != "miss"} or None}.items() if v not in (None, "", 0, []) or k in ("a", "s")})
     ids = {i["id"] for i in items}
     moves = [m for m in live.get("moves", []) if m["id"] in ids and all(n in order for n in m["s"])]
     data = {"updated": live["updated"], "moves": [{**m, "s": [order[n] for n in m["s"]]} for m in reversed(moves)][:300], "groups": list(dict.fromkeys(s["group"] for s in species)), "species": [], "aq": items}
@@ -104,7 +108,7 @@ def main():
     con.executemany("insert into moves values (?,?,?,?,?,?)", [(m["d"], m["id"], m["t"], n, m["x"], m["u"]) for m in moves for n in m["s"]])
     con.commit()
     con.close()
-    print(f"{len(items)}館 / 種 {len(species)} / 展示 {sum(len(i['s']) for i in items)}件 / 営業時間あり {sum('h' in i for i in items)} / 料金あり {sum(i['a'] is not None for i in items)}")
+    print(f"{len(items)}館 / 種 {len(species)} / 展示 {sum(len(i['s']) for i in items)}件・{sum(bool(i['s'] or i.get('z')) for i in items)}館 / 図鑑のみ {sum(len(i.get('z', [])) for i in items)}件 / 営業時間あり {sum('h' in i for i in items)} / 料金あり {sum(i['a'] is not None for i in items)}")
     if missing:
         print("座標が無く地図に出ない館:", "、".join(missing))
 

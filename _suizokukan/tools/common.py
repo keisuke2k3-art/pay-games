@@ -174,6 +174,10 @@ def news(src, base, limit=5):
 KATA = "ァ-ヺー・"
 
 
+# ふつうの言葉や人・動物の愛称と同じつづりの名前。お知らせの文からは拾わない(一覧に名前だけで載っていれば拾う)
+COMMON = {"イラ", "ギマ", "ギギ", "ムツ", "スギ", "ハス", "ヒシ", "ミル", "ガンコ", "テンス", "クマドリ", "オスカー", "マーラ", "カイヤン", "ハツメ", "コンペイトウ", "カマキリ", "ディスカス", "アサザ", "ハイハット"}
+
+
 class Matcher:
     """生き物の台帳(名前と別名)で本文を引く。カタカナ名は前後がカタカナでないときだけ当てる(アカマンボウをマンボウとしない)。"""
 
@@ -186,7 +190,7 @@ class Matcher:
         self.rx = re.compile(rf"(?<![{KATA}])(?:" + "|".join(map(re.escape, names)) + rf")(?![ァ-ヺー])")
 
     def find(self, text):
-        return {self.map[m.group(0)] for m in self.rx.finditer(text)}
+        return {self.map[m.group(0)] for m in self.rx.finditer(text) if m.group(0) not in COMMON}
 
     def names(self, text):
         """見出し・一覧・写真の説明のように、名前だけが置かれた行から拾う。
@@ -194,6 +198,9 @@ class Matcher:
         out = set()
         for line in text.splitlines():
             if len(line) > 60:
+                continue
+            if line.strip() in self.map:  # 「ピラニア・ナッテリー」のように区切りの記号を含む名前
+                out.add(self.map[line.strip()])
                 continue
             for part in re.split(r"[|/、,,・()「」『』【】\[\]:!?♪☆★●■◆>\s]+", line):
                 m = self.rx.search(part)

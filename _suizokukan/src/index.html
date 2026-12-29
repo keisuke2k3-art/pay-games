@@ -37,6 +37,7 @@ h1 button{font-size:13px;font-weight:700;color:var(--stamp);white-space:nowrap;m
 #sug button.on,#sug button:hover{background:var(--soft)}#sug small{color:var(--mute);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1px solid var(--line);border-radius:4px;padding:3px 9px;font-size:13px;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.sum.zh{margin-top:18px}.zk{border-top:1px solid var(--line)}.zk summary{padding:12px 0;min-height:44px;cursor:pointer}.zk small{opacity:.65}.zk .chips{margin:0 0 14px}
 .chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .row{display:flex;gap:6px;margin-top:8px}.row select{flex:1;min-width:0;height:36px;border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:0 6px;font-size:13px}
 #list{overflow:auto;flex:1;overscroll-behavior:contain}
@@ -62,7 +63,7 @@ dl{margin:14px 0 0;display:grid;grid-template-columns:5em 1fr;border-top:1px sol
 #map svg{width:100%;height:100%;display:block}
 .land path{fill:var(--land);stroke:var(--land-line);stroke-width:.8;vector-effect:non-scaling-stroke}.land path.on{fill:#f3f7f4}
 .d{cursor:pointer}.d .t{fill:transparent}.d .c{fill:var(--dot);stroke:var(--sea2);stroke-width:2}
-.d.v .c{fill:var(--stamp)}.d.off{opacity:.22;pointer-events:none}.d.hit .c{fill:var(--hit)}.d.hit.v .c{fill:var(--stamp);stroke:var(--hit);stroke-width:3}.d.sel .c{stroke:var(--hit);stroke-width:5}
+.d.v .c{fill:var(--stamp)}.d.off{opacity:.22;pointer-events:none}.d.hit .c{fill:var(--hit)}.d.hit.v .c{fill:var(--stamp);stroke:var(--hit);stroke-width:3}.d.hz .c{fill:var(--paper);stroke:var(--hit);stroke-width:2.5}.d.sel .c{stroke:var(--hit);stroke-width:5}
 .d text{font-size:12px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;pointer-events:none}
 .zoom{position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:grid;gap:6px}.zoom button{width:44px;height:44px;background:var(--paper);border-radius:6px;text-align:center;font-size:20px;font-weight:700;color:var(--ink)}.zoom .all{font-size:12px}
 .key{position:absolute;left:12px;bottom:12px;color:#fff;font-size:12px;display:flex;gap:12px;pointer-events:none}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:#fff;vertical-align:-1px}.key .k2{background:var(--stamp)}.key .k3{background:var(--hit)}
@@ -141,28 +142,29 @@ const been=id=>!!(R[id]&&R[id].v.length),wish=id=>!!(R[id]&&R[id].w);
 
 /* 絞り込み */
 const F={sp:[],or:false,pref:"",vis:"",kind:"",near:null};let byId,sel=null,view=null;
-function index(){TK=new Map();byId=new Map(D.aq.map(a=>[a.id,a]));D.aq.forEach(a=>{a.set=new Set(a.s);a.key=norm(a.n+a.p+a.c)});D.cnt=D.species.map((_,i)=>D.aq.reduce((n,a)=>n+a.set.has(i),0))}
+function index(){TK=new Map();byId=new Map(D.aq.map(a=>[a.id,a]));D.aq.forEach(a=>{a.z??=[];a.set=new Set(a.s);a.zs=new Set(a.z);a.key=norm(a.n+a.p+a.c)});D.cnt=D.species.map((_,i)=>D.aq.reduce((n,a)=>n+a.set.has(i),0));D.zc=D.species.map((_,i)=>D.aq.reduce((n,a)=>n+a.zs.has(i),0))}
 /* 選んだ生き物: "s:種名" "k:仲間/分類" "g:仲間" "a:名前に含む言葉" */
 const sk=s=>D.groups[s[1]]+"/"+(s[3]||"そのほか");let TK=new Map();
 function ids(t){let r=TK.get(t);if(!r){const k=t[0],v=t.slice(2);r=new Set;D.species.forEach((s,i)=>{if(k==="s"?s[0]===v:k==="k"?sk(s)===v:k==="g"?D.groups[s[1]]===v:s[0].includes(v))r.add(i)});TK.set(t,r)}return r}
-const has=(a,t)=>{const r=ids(t);return a.s.some(i=>r.has(i))},num=t=>D.aq.reduce((n,a)=>n+has(a,t),0);
+const has=(a,t)=>{const r=ids(t);return a.s.some(i=>r.has(i))},hasZ=(a,t)=>{const r=ids(t);return a.z.some(i=>r.has(i))},num=t=>D.aq.reduce((n,a)=>n+has(a,t),0);
 const tname=t=>{const v=t.slice(2);return t[0]==="s"?v:t[0]==="a"?v+"のなかま":(t[0]==="k"?v.slice(v.indexOf("/")+1):v)+" ぜんぶ"};
 const toggle=t=>{F.sp=F.sp.includes(t)?F.sp.filter(x=>x!==t):[...F.sp,t]};
 const active=()=>F.sp.length||F.pref||F.vis||F.kind;
 const live=a=>!F.sp.length||(F.or?F.sp.some(t=>has(a,t)):F.sp.every(t=>has(a,t)));
-function match(a){return live(a)&&(!F.pref||a.p===F.pref)&&(!F.kind||a.k===F.kind)&&(!F.vis||(F.vis==="v"?been(a.id):F.vis==="n"?!been(a.id):wish(a.id)))}
+const liveZ=a=>F.sp.length&&!live(a)&&(F.or?F.sp.some(t=>hasZ(a,t)):F.sp.every(t=>has(a,t)||hasZ(a,t)));
+function match(a,f=live){return f(a)&&(!F.pref||a.p===F.pref)&&(!F.kind||a.k===F.kind)&&(!F.vis||(F.vis==="v"?been(a.id):F.vis==="n"?!been(a.id):wish(a.id)))}
 const dist=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*r*Math.cos((a.la+b.la)/2*r),y=(b.la-a.la)*r;return Math.hypot(x,y)*6371};
 function line(a){if(a.off)return a.p+" "+a.c+"・休館中";const p=[a.p+(a.c&&a.c!==a.p?" "+a.c:"")];if(F.near)p.push("約"+Math.round(dist(F.near,a))+"km");else if(a.a!=null)p.push(a.a?"大人 "+a.a.toLocaleString()+"円":"無料");return p.join("・")}
 function render(){
-  const hit=D.aq.filter(match);if(F.near)hit.sort((a,b)=>dist(F.near,a)-dist(F.near,b));
+  const hit=D.aq.filter(a=>match(a)),zh=D.aq.filter(a=>match(a,liveZ)),row=a=>`<button class="it" data-id="${a.id}"><b>${esc(a.n)}</b><span>${esc(line(a))}</span>${been(a.id)?`<i class="st" style="font-style:normal">${md(R[a.id].v.at(-1).d)||"済"}</i>`:wish(a.id)?`<i class="wish" style="font-style:normal">行きたい</i>`:""}</button>`;if(F.near)hit.sort((a,b)=>dist(F.near,a)-dist(F.near,b));
   const n=D.aq.filter(a=>been(a.id)).length,mn=Object.keys(M.met).length;$("#book").textContent=n||mn?`わたしの記録 ${n}館・${mn}種`:"わたしの記録";
   $("#picked").innerHTML=F.sp.map(t=>`<button class="chip on" data-un="${esc(t)}">${esc(tname(t))} ×</button>`).join("")+(F.pref?`<button class="chip on" data-un="p">${esc(F.pref)} ×</button>`:"")+(F.sp.length>1?`<button class="chip" data-or>${F.or?"どれかがいる":"ぜんぶいる"}館 ⇄</button>`:"");
   $("#picked").hidden=!F.sp.length&&!F.pref;
   $("#list").innerHTML=(active()?"":moveBox())+`<div class="sum"><span>${active()?hit.length+"館が当てはまる":"全"+D.aq.length+"館"}</span><button class="chip${F.near?" on":""}" id="near">近い順</button></div>`+
-   (hit.length?hit.map(a=>`<button class="it" data-id="${a.id}"><b>${esc(a.n)}</b><span>${esc(line(a))}</span>${been(a.id)?`<i class="st" style="font-style:normal">${md(R[a.id].v.at(-1).d)||"済"}</i>`:wish(a.id)?`<i class="wish" style="font-style:normal">行きたい</i>`:""}</button>`).join(""):`<div class="empty">当てはまる水族館がありません。<br>${F.sp.length>1&&!F.or?"「ぜんぶいる館」を押して「どれかがいる館」に変えると見つかります。":"条件をゆるめてみてください。"}</div>`)+
+   (hit.length?hit.map(row).join(""):`<div class="empty">当てはまる水族館がありません。<br>${F.sp.length>1&&!F.or?"「ぜんぶいる館」を押して「どれかがいる館」に変えると見つかります。":"条件をゆるめてみてください。"}</div>`)+(zh.length?`<div class="sum zh"><span>図鑑に載っている館 ${zh.length}</span></div><p class="sub">いまいるとは限りません。</p>${zh.map(row).join("")}`:"")+
    `<footer><p>生き物は、各館の公式サイトの紹介ページに名前があったものです。いまは展示していないことも、載っていない生き物がいることもあります。</p><p>営業時間と料金は変わります。出かける前に公式サイトで確かめてください。</p><p>${D.updated?"最終更新 "+esc(D.updated.slice(0,16).replace("T"," "))+"。":""}訪問の記録はこの端末の中だけに保存されます。</p><p>地図: 国土地理院「地球地図日本」をもとに作成(<a href="https://github.com/dannyhenri/jpn-atlas" target="_blank" rel="noopener">jpn-atlas</a>)。</p><p><a href="../">PAY games</a></p></footer>`;
   const act=!!active();$("#k3").hidden=!act;
-  for(const a of D.aq){const m=match(a);a.el.setAttribute("class","d"+(been(a.id)?" v":"")+(act?(m?" hit":" off"):"")+(sel===a.id?" sel":""))}
+  for(const a of D.aq){const m=match(a),mz=act&&!m&&match(a,liveZ);a.el.setAttribute("class","d"+(been(a.id)?" v":"")+(act?(m?" hit":mz?" hz":" off"):"")+(sel===a.id?" sel":""))}
   document.querySelectorAll(".land path").forEach(p=>p.classList.toggle("on",p.dataset.p===F.pref));
 }
 
@@ -181,13 +183,14 @@ function movesPage(){sel=null;const all=D.moves||[],l=mvw?all.filter(wantIn):all
 
 /* 生き物のページ */
 let sn=null,back=null;
-function openSp(n,from){const i=D.species.findIndex(s=>s[0]===n);if(i<0)return;sel=null;sn=n;back=from||null;F.sp=["s:"+n];F.pref="";const s=D.species[i],el=$("#detail"),l=D.aq.filter(a=>a.set.has(i)),mv=(D.moves||[]).filter(m=>m.s.includes(i));if(F.near)l.sort((a,b)=>dist(F.near,a)-dist(F.near,b));
-  const v=M.met[n]||[],opt=x=>`<option value="">場所を選ぶ</option>`+[...l,...D.aq.filter(a=>!a.set.has(i))].map(a=>`<option value="${a.id}"${a.id===x?" selected":""}>${esc(a.n)}</option>`).join("");
+function openSp(n,from){const i=D.species.findIndex(s=>s[0]===n);if(i<0)return;sel=null;sn=n;back=from||null;F.sp=["s:"+n];F.pref="";const s=D.species[i],el=$("#detail"),l=D.aq.filter(a=>a.set.has(i)),z=D.aq.filter(a=>a.zs.has(i)),mv=(D.moves||[]).filter(m=>m.s.includes(i));if(F.near)l.sort((a,b)=>dist(F.near,a)-dist(F.near,b));
+  const v=M.met[n]||[],opt=x=>`<option value="">場所を選ぶ</option>`+[...l,...z,...D.aq.filter(a=>!a.set.has(i)&&!a.zs.has(i))].map(a=>`<option value="${a.id}"${a.id===x?" selected":""}>${esc(a.n)}</option>`).join("");
   el.className="";el.innerHTML=`<div class="bar"><button data-back>← ${from&&byId.has(from)?esc(byId.get(from).n):"一覧"}</button></div><h2>${esc(n)}</h2><p class="sub">${esc(sk(s).replace("/"," › "))}</p>
   <div class="visit"><button class="go${v.length?" on":""}" data-met>${v.length?"また会えた":"会えた"}</button><button data-want class="${want(n)?"on":""}">会いたい</button></div>
   <div>${v.map((x,k)=>`<div class="log met" data-k="${k}"><input type="date" value="${esc(x.d)}" max="${today()}" aria-label="会えた日"><select aria-label="会えた場所">${opt(x.a)}</select><button data-del2 aria-label="この記録を消す">消す</button></div>`).join("")}</div>
   ${mv.length?`<h3>動き</h3><ul class="mvl">${mv.slice(0,8).map(mvRow).join("")}</ul>`:""}
   <h3>いる水族館 ${l.length}</h3>${l.length?`<div class="its">${l.map(a=>`<button class="it" data-open="${a.id}"><b>${esc(a.n)}</b><span>${esc(line(a))}</span></button>`).join("")}</div><p class="sub">公式サイトの紹介に名前があった館です。出かける前に公式サイトで確かめてください。</p>`:`<p class="sub">いまのところ見つかっていません。</p>`}
+  ${z.length?`<h3>図鑑に載っている館 ${z.length}</h3><div class="its">${z.map(a=>`<button class="it" data-open="${a.id}"><b>${esc(a.n)}</b><span>${esc(line(a))}</span></button>`).join("")}</div><p class="sub">これまでに飼った生き物の図鑑に名前がある館です。いまいるかは公式サイトで確かめてください。</p>`:""}
   <div class="tools"><button data-more>ほかの生き物と組み合わせて探す</button></div>`;
   el.hidden=false;el.scrollTop=0;change(true);if(window.gtag)gtag("event","species_open",{species:n})}
 function redoSp(){const y=$("#detail").scrollTop;const k=T;openSp(sn,back);T=k;place();$("#detail").scrollTop=y}
@@ -225,7 +228,7 @@ svg.addEventListener("click",e=>{if(moved>5)return;const r=svg.getBoundingClient
 document.querySelector(".zoom").addEventListener("click",e=>{const z=e.target.dataset.z;if(z==="all")all();else if(z)zoom(z==="in"?1.7:1/1.7,svg.clientWidth/2,svg.clientHeight/2)});
 new ResizeObserver(()=>{if(view==="user"){place();return}all();view="user"}).observe(svg);
 
-function change(move){const h=D.aq.filter(match);hc=h.length;render();if(move&&active()&&h.length)fit(h.filter(a=>h.length===1||a.c!=="小笠原村"),70,fitK*7);else if(move)all();else place()}
+function change(move){const h=D.aq.filter(a=>match(a));hc=h.length;render();if(move&&active()&&h.length)fit(h.filter(a=>h.length===1||a.c!=="小笠原村"),70,fitK*7);else if(move)all();else place()}
 
 /* 詳細 */
 function facts(a){
@@ -241,22 +244,24 @@ function facts(a){
   else rows.push(["料金",`<a href="${href(a.pg?.price||a.u)}" target="_blank" rel="noopener">公式サイトで確かめる</a>`]);
   if(a.note)rows.push(["メモ",esc(a.note)]);if(a.rough)rows.push(["地図","おおよその位置です"]);
   return "<dl>"+rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")+"</dl>"}
-let mark=false;
-function open(id,move=true,keep=false){const a=byId.get(id);if(!a)return;if(!keep)mark=false;sel=id;sn=null;const el=$("#detail"),gs={};a.s.forEach(i=>(gs[D.species[i][1]]??=[]).push(i));
+let mark=false;const zo=new Set;
+addEventListener("toggle",e=>{const d=e.target;if(d.classList?.contains("zk"))zo[d.open?"add":"delete"](d.dataset.k)},true);
+function open(id,move=true,keep=false){const a=byId.get(id);if(!a)return;if(!keep)mark=false;sel=id;sn=null;const el=$("#detail"),by=l=>{const g={};l.forEach(i=>(g[D.species[i][1]]??=[]).push(i));return Object.entries(g)},ch=i=>`<button class="chip${met(D.species[i][0])?" got":""}" data-sp="${i}">${esc(D.species[i][0])}</button>`;
   const v=R[id]?.v||[];
   el.className="";el.innerHTML=`<div class="bar"><button data-close>← 一覧</button></div><h2>${esc(a.n)}</h2><p class="sub">${esc(a.p+" "+a.c)}</p>
   <div class="visit"><button class="go${v.length?" on":""}" data-visit>${v.length?"また行った":"行った"}</button><button data-wish class="${wish(id)?"on":""}">行きたい</button></div>
   <div id="logs">${v.map((x,i)=>`<div class="log" data-i="${i}"><input type="date" value="${esc(x.d)}" max="${today()}" aria-label="訪問日"><input type="text" value="${esc(x.m)}" placeholder="ひとこと" maxlength="200" aria-label="ひとこと"><button data-del aria-label="この記録を消す">消す</button></div>`).join("")}</div>
   ${facts(a)}
   ${a.live?.news?.length?`<h3>お知らせ</h3><ul class="news">${a.live.news.map(n=>`<li><time>${esc(n.d.replaceAll("-","/"))}</time><a href="${href(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a></li>`).join("")}</ul>`:""}
-  <h3>ここにいる生き物${a.s.length?" "+a.s.length:""}</h3>${a.s.length?`<button class="mark${mark?" on":""}" data-mark aria-pressed="${mark}">${mark?"しるしをつけ終わる":"会えた生き物にしるしをつける"}</button>`:""}${a.s.length?Object.keys(gs).map(g=>`<p class="sub">${esc(D.groups[g])}</p><div class="chips" style="margin:4px 0 12px">${gs[g].map(i=>`<button class="chip${met(D.species[i][0])?" got":""}" data-sp="${i}">${esc(D.species[i][0])}</button>`).join("")}</div>`).join("")+`<p class="sub">${a.sch?esc(a.sch.replaceAll("-","/"))+" 公式サイトの紹介ページから":""}</p>`:`<p class="sub">公式サイトに一覧が見つかっていません。</p>`}
+  <h3>ここにいる生き物${a.s.length?" "+a.s.length:""}</h3>${a.s.length||a.z.length?`<button class="mark${mark?" on":""}" data-mark aria-pressed="${mark}">${mark?"しるしをつけ終わる":"会えた生き物にしるしをつける"}</button>`:""}${a.s.length?by(a.s).map(([g,l])=>`<p class="sub">${esc(D.groups[g])}</p><div class="chips" style="margin:4px 0 12px">${l.map(ch).join("")}</div>`).join("")+`<p class="sub">${a.sch?esc(a.sch.replaceAll("-","/"))+" 公式サイトの紹介ページから":""}</p>`:`<p class="sub">${a.z.length?"いまいる生き物の一覧は、公式サイトに見つかっていません。":"公式サイトに一覧が見つかっていません。"}</p>`}
+  ${a.z.length?`<h3>図鑑に載っている生き物 ${a.z.length}</h3><p class="sub">この館がこれまでに飼った生き物の図鑑です。いまはいないものも入っています。</p>${by(a.z).map(([g,l])=>`<details class="zk" data-k="${a.id+g}"${zo.has(a.id+g)?" open":""}><summary>${esc(D.groups[g])} <small>${l.length}</small></summary><div class="chips">${l.map(ch).join("")}</div></details>`).join("")}`:""}
   <div class="links">${a.u?`<a href="${href(a.u)}" target="_blank" rel="noopener">公式サイト</a>`:""}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.n+" "+a.p+a.c)}" target="_blank" rel="noopener">Googleマップで開く</a></div>`;
   el.hidden=false;el.scrollTop=0;render();if(move)reveal(a);else place();if(window.gtag)gtag("event","aquarium_open",{aquarium:id})}
 function reopen(){const y=$("#detail").scrollTop;open(sel,false,true);$("#detail").scrollTop=y}
 function close(){sel=null;sn=null;back=null;mark=false;$("#detail").hidden=true}
 let btab="sp";
 function book(){sel=null;sn=null;const v=D.aq.filter(a=>been(a.id)).sort((a,b)=>(R[b.id].v.at(-1).d).localeCompare(R[a.id].v.at(-1).d)),ps=new Set(v.map(a=>a.p)),pall=new Set(D.aq.map(a=>a.p)),el=$("#detail");
-  const nm=Object.keys(M.met),wn=Object.keys(M.want),idx=new Map(D.species.map((s,i)=>[s[0],i])),tot=D.species.filter((s,i)=>D.cnt[i]||met(s[0])).length,chip=n=>`<button class="chip${met(n)?" got":""}" data-sn="${esc(n)}">${esc(n)}</button>`;
+  const nm=Object.keys(M.met),wn=Object.keys(M.want),idx=new Map(D.species.map((s,i)=>[s[0],i])),tot=D.species.filter((s,i)=>D.cnt[i]||D.zc[i]||met(s[0])).length,chip=n=>`<button class="chip${met(n)?" got":""}" data-sn="${esc(n)}">${esc(n)}</button>`;
   const sp=()=>`<h3>会えた生き物 ${nm.length} / ${tot}種</h3><div class="pg"><i style="width:${nm.length/tot*100}%"></i></div>
   ${wn.length?`<h3>会いたい ${wn.length}</h3><div class="chips">${wn.map(chip).join("")}</div>`:""}
   ${nm.length||wn.length?"":`<p class="sub">水族館のページで「会えた生き物にしるしをつける」を押すと、ここに自分の図鑑ができます。</p>`}
@@ -299,13 +304,14 @@ const pk=$("#pick");let pg=GO[0];
 function browse(){close();pk.hidden=false;drawPick(true)}
 function drawPick(top){
   const gs=[...D.groups].filter(g=>num("g:"+g)).sort((a,b)=>(GO.indexOf(a)+99)%99-(GO.indexOf(b)+99)%99);if(!gs.includes(pg))pg=gs[0];
-  const ks=new Map();D.species.forEach((s,i)=>{if(D.groups[s[1]]===pg&&D.cnt[i])(ks.get(sk(s))||ks.set(sk(s),[]).get(sk(s))).push(i)});
+  const ks=new Map();D.species.forEach((s,i)=>{if(D.groups[s[1]]===pg&&(D.cnt[i]||D.zc[i]))(ks.get(sk(s))||ks.set(sk(s),[]).get(sk(s))).push(i)});
   const on=t=>F.sp.includes(t),btn=(t,l,n)=>`<button class="chip${on(t)?" on":""}" data-t="${esc(t)}" aria-pressed="${on(t)}">${esc(l)} <small>${n}</small></button>`;
-  const rows=[...ks].map(([k,l])=>({k,l:l.sort((a,b)=>D.cnt[b]-D.cnt[a]),n:num("k:"+k),o:k.endsWith("/そのほか")})).sort((a,b)=>a.o-b.o||b.n-a.n);
+  const rows=[...ks].map(([k,l])=>({k,l:l.sort((a,b)=>D.cnt[b]-D.cnt[a]||D.zc[b]-D.zc[a]),n:num("k:"+k),y:l.filter(i=>D.cnt[i]),z:l.filter(i=>!D.cnt[i]),o:k.endsWith("/そのほか")})).sort((a,b)=>a.o-b.o||b.n-a.n);
+  const pb=r=>i=>btn("s:"+D.species[i][0],D.species[i][0]+(r.k.slice(r.k.indexOf("/")+1)===D.species[i][0]&&r.l.length>1?"(とだけ記載)":""),D.cnt[i]||"図鑑");
   const y=pk.querySelector(".pb")?.scrollTop||0,x=pk.querySelector(".pt")?.scrollLeft||0,hit=D.aq.filter(live).length;
   pk.innerHTML=`<div class="bar"><button data-x>← 戻る</button>${F.sp.length?`<button data-clr>選んだものを消す</button>`:""}</div>
   <div class="pt" role="tablist" aria-label="生き物の仲間">${gs.map(g=>`<button role="tab" aria-selected="${g===pg}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>
-  <div class="pb"><p class="sub">数字は、いる水族館の数です。いくつでも選べます。</p>${rows.map(r=>`<h3>${esc(r.k.slice(r.k.indexOf("/")+1))}</h3><div class="chips">${r.l.length>1&&!r.o?btn("k:"+r.k,"ぜんぶ",r.n):""}${r.l.map(i=>btn("s:"+D.species[i][0],D.species[i][0]+(r.k.slice(r.k.indexOf("/")+1)===D.species[i][0]&&r.l.length>1?"(とだけ記載)":""),D.cnt[i])).join("")}</div>`).join("")}</div>
+  <div class="pb"><p class="sub">数字は、いる水族館の数です。「図鑑だけ」は、いまいる館が見つかっていない生き物です。いくつでも選べます。</p>${rows.map(r=>`<h3>${esc(r.k.slice(r.k.indexOf("/")+1))}</h3><div class="chips">${r.l.length>1&&!r.o?btn("k:"+r.k,"ぜんぶ",r.n):""}${r.y.map(pb(r)).join("")}</div>${r.z.length?`<details class="zk" data-k="p${esc(r.k)}"${zo.has("p"+r.k)?" open":""}><summary>図鑑だけに載っている ${r.z.length}種</summary><div class="chips">${r.z.map(pb(r)).join("")}</div></details>`:""}`).join("")}</div>
   <div class="pf">${F.sp.length>1?`<div class="seg"><button data-m="0" aria-pressed="${!F.or}">ぜんぶいる館</button><button data-m="1" aria-pressed="${F.or}">どれかがいる館</button></div>`:""}<button class="see" data-see ${F.sp.length?"":"disabled"}>${F.sp.length?hit+"館を見る":"生き物を選んでください"}</button></div>`;
   pk.querySelector(".pb").scrollTop=top?0:y;pk.querySelector(".pt").scrollLeft=x;if(top)pk.querySelector('[aria-selected="true"]').scrollIntoView({inline:"center",block:"nearest"})}
 $("#browse").onclick=browse;
@@ -320,7 +326,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!pk.hidden)shut()});
 /* 検索 */
 const q=$("#q"),sug=$("#sug");let S=[],on=-1;
 function suggest(){const t=norm(q.value);on=-1;if(!t){S=[];sug.hidden=true;q.setAttribute("aria-expanded","false");return}
-  const sp=D.species.map((s,i)=>({i,s})).filter(({s,i})=>D.cnt[i]&&(norm(s[0]).includes(t)||norm(s[2]).includes(t))).sort((a,b)=>(norm(b.s[0]).startsWith(t)-norm(a.s[0]).startsWith(t))||D.cnt[b.i]-D.cnt[a.i]).slice(0,12).map(({s,i})=>({n:s[0],h:`<span>${esc(s[0])}</span><small>${D.cnt[i]}館</small>`,go(){if(!F.sp.length)return openSp(s[0]);if(!F.sp.includes("s:"+s[0]))F.sp.push("s:"+s[0]);close();change(true)}}));
+  const sp=D.species.map((s,i)=>({i,s})).filter(({s,i})=>(D.cnt[i]||D.zc[i])&&(norm(s[0]).includes(t)||norm(s[2]).includes(t))).sort((a,b)=>(norm(b.s[0]).startsWith(t)-norm(a.s[0]).startsWith(t))||D.cnt[b.i]-D.cnt[a.i]||D.zc[b.i]-D.zc[a.i]).slice(0,12).map(({s,i})=>({n:s[0],h:`<span>${esc(s[0])}</span><small>${D.cnt[i]?D.cnt[i]+"館":"図鑑のみ"}</small>`,go(){if(!F.sp.length)return openSp(s[0]);if(!F.sp.includes("s:"+s[0]))F.sp.push("s:"+s[0]);close();change(true)}}));
   const k=norm(q.value),fam=sp.filter(x=>x.n.endsWith(k));
   if(k.length>1&&fam.length>1){const c=D.aq.filter(a=>a.s.some(i=>D.species[i][0].includes(k))).length;sp.splice(0,sp.length,...sp.filter(x=>x.n!==k));sp.unshift({h:`<span>${esc(k)}のなかま ぜんぶ</span><small>${c}館</small>`,go(){if(!F.sp.includes("a:"+k))F.sp.push("a:"+k);close();change(true)}})}
   const pr=PREF.filter(p=>norm(p).includes(t)).slice(0,3).map(p=>({h:`<span>${p}</span><small>${D.aq.filter(a=>a.p===p).length}館</small>`,go(){F.pref=p;close();change(true)}}));
