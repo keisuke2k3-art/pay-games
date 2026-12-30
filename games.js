@@ -404,6 +404,7 @@ window.PAY_PROFILE = {
     var s = g.sale;
     if (!s || !(now >= Date.parse(s.from) && now < Date.parse(s.to))) return;
     g.onSale = true;
+    g.regular = g.priceShort || (g.featured && g.featured.priceShort);   // 値下げ前の価格(トップの棚で線を引いて見せる)
     if (s.price) g.price = s.price;
     if (s.priceShort) {
       if (g.priceShort) g.priceShort = s.priceShort;
