@@ -45,7 +45,8 @@ const MARK = ['<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M1
 const OK = [{ ja: "禁止", en: "banned" }, { ja: "できる", en: "allowed" }];
 put("pay-tools", TOOLS.map((t, i) =>
   `<li${t.wide ? ' class="wide"' : ""} style="--i:${i}"><a href="${t.slug}/" data-tool="${t.slug}">` +
-  `<span class="mag${t.pair ? " mag--pair" : ""} mag--${t.slug}" style="--c:${t.bg};--k:${t.fg};--nj:${size(t.name.ja)};--ne:${size(t.name.en)}${t.art ? `;--art:url(img/t-${t.slug}.webp)` : ""}${t.wide ? `;--artw:url(img/t-${t.slug}-w.webp)` : ""}">` +
+  `<span class="mag${t.pair ? " mag--pair" : ""} mag--${t.slug}" style="--c:${t.bg};--k:${t.fg};--nj:${size(t.name.ja)};--ne:${size(t.name.en)}">` +
+  (t.art ? `<picture class="mag__art">${t.wide ? `<source media="(max-width: 719px)" srcset="top/img/t-${t.slug}-w.webp" width="960" height="660">` : ""}<img src="top/img/t-${t.slug}.webp" alt="" width="660" height="1000" loading="lazy"></picture>` : "") +
   `<strong class="mag__n">${bi(t.name)}</strong><span class="mag__h">${bi(t.head)}</span>` +
   (t.calendar ? '<span class="mag__cal"><img src="top/img/mz.png" alt="" width="768" height="402" loading="lazy"><span class="mag__d"><b id="cal-d"></b><span id="cal-w"></span></span></span>' : "") +
   (t.pair ? `<span class="mag__p">${t.pair.map(p => `<span>${bi(p)}</span>`).join("")}</span>` : "") +
