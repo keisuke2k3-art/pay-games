@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>搭乗口はまだ言えません Gate To Be Announced | PAY</title>
+<meta name="description" content="搭乗口の発表をぎりぎりまで遅らせて、空港の売店で買い物をさせるゲーム。発表すると全員が走り出し、1人置いていくごとに売上が1割減ります。体験版は無料、製品版は$2.99。ブラウザで遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="搭乗口はまだ言えません / Gate To Be Announced">
+<meta property="og:description" content="搭乗口はもう分かっています。お客さんには、まだ言っていません。体験版は無料。">
+<meta property="og:image" content="https://keisuke2k3-art.github.io/pay-games/games/gate-to-be-announced/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://keisuke2k3-art.github.io/pay-games/games/gate-to-be-announced/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23ffc917'/><path d='M12 60l32-8V24c0-9 12-9 12 0v28l32 8v8l-32-4v14l8 6v5l-14-4-14 4v-5l8-6V64l-32 4z' fill='%23121214'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Overpass:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../games.js"></script>
+<script src="../../site.js"></script>
+<script>
+/* 公開の前後で表示を切り替える(games.js の launch.at を過ぎると html に launched が付く) */
+(function () {
+  var g = (window.PAY_GAMES || []).filter(function (x) { return x.slug === "gate-to-be-announced"; })[0];
+  if (g && g.launched) document.documentElement.classList.add("launched");
+})();
+</script>
+<style>
+/* 空港の案内板。黄色の床に、黒い発着板 */
+:root {
+  --bg: #ffc917; --text: #121214; --board: #121214; --rule: #121214;
+  --pay-bg: var(--bg); --pay-fg: var(--text); --pay-line: color-mix(in srgb, var(--text) 30%, transparent);
+  --pay-accent: #121214; --pay-bar-bg: #121214; --pay-bar-fg: #f4f1e8; --pay-bar-bg-solid: #121214;
+}
+html { background: var(--bg); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { text-wrap: balance; }
+.block { padding: 0 0 80px; }
+.about p { max-width: 36em; margin: 0 0 18px; font-size: 17px; }
+.feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; }
+.feat li { padding: 20px 0; border-top: 2px solid var(--rule); }
+.feat h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.5; }
+.feat p { margin: 0; }
+.shots .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 20px; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { font-size: 14px; padding-top: 8px; }
+.video { margin-top: 32px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+.spec .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+dt, dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--pay-line); }
+dt { padding-right: 24px; font-weight: 700; }
+.embed iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; }
+.embed p { font-size: 14px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 18px; line-height: 1.3; padding: 15px 26px; }
+.btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 860px) { .hero__in, .spec .row { grid-template-columns: minmax(0, 1fr) !important; } }
+.pay-bar { --pay-accent: #ffc917; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.85 "Overpass", "BIZ UDPGothic", "Yu Gothic", sans-serif; }
+h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 18px; }
+.hero { background: var(--board); color: #f4f1e8; padding: calc(88px + env(safe-area-inset-top, 0px)) 20px 48px; margin-bottom: 64px; }
+.hero__in { max-width: 1080px; margin: 0 auto; }
+.hero h1 { margin: 0 0 26px; font-weight: 700; font-size: clamp(30px, 6.6vw, 72px); line-height: 1.35; }
+.hero h1 b { color: #ffc917; font-weight: 700; }
+.hero h1 i { font-style: normal; display: inline-block; min-width: .78em; text-align: center; padding: 0 .04em; margin: 0 1px 4px 0; background: linear-gradient(#333339 0 49%, #18181b 49% 51%, #2a2a2f 51%); }
+.hero h1 .ln { display: inline-block; margin-right: .3em; white-space: nowrap; }
+.hero .catch { margin: 0 0 28px; font-size: clamp(17px, 1.9vw, 20px); max-width: 32em; }
+.dep { width: 100%; border-collapse: collapse; margin: 0 0 30px; font-weight: 700; font-size: clamp(15px, 1.9vw, 20px); }
+.dep th { text-align: left; font-size: 14px; color: #b5b0a2; padding: 0 12px 6px 0; }
+.dep td { padding: 9px 12px 9px 0; border-top: 1px solid #3a3a41; }
+.dep .y { color: #ffc917; }
+.btn { background: #ffc917; color: #121214; }
+.btn--buy, .btn--soon { background: none; color: #ffc917; box-shadow: inset 0 0 0 2px #ffc917; }
+
+/* 公開前(.pre)と公開後(.post)の出し分け */
+.post { display: none !important; }
+html.launched .pre { display: none !important; }
+html.launched .post { display: revert !important; }
+html.launched a.btn.post { display: inline-block !important; }
+</style>
+<script type="application/ld+json" id="ld-game">{"@context":"https://schema.org","@type":"VideoGame","name":"搭乗口はまだ言えません(Gate To Be Announced)","alternateName":"Gate To Be Announced","url":"https://keisuke2k3-art.github.io/pay-games/games/gate-to-be-announced/","description":"搭乗口の発表をぎりぎりまで遅らせて、空港の売店で買い物をさせるゲーム。発表すると全員が走り出し、1人置いていくごとに売上が1割減ります。体験版は無料、製品版は$2.99。ブラウザで遊べます。","image":"https://keisuke2k3-art.github.io/pay-games/games/gate-to-be-announced/img/cover.jpg","genre":["マネジメント","Management"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any (web browser)","inLanguage":["ja","en"],"datePublished":"2027-01-06","author":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"publisher":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free demo","price":"0","priceCurrency":"USD","availabilityStarts":"2027-01-06T18:00:00+09:00","url":"https://pay-k.itch.io/gate-to-be-announced"},{"@type":"Offer","name":"Full game","price":"2.99","priceCurrency":"USD","availabilityStarts":"2027-01-06T18:00:00+09:00","url":"https://pay-k.itch.io/gate-to-be-announced"}],"sameAs":["https://pay-k.itch.io/gate-to-be-announced"]}</script>
+</head>
+<body data-game="gate-to-be-announced">
+
+<main>
+  <section class="hero">
+    <div class="hero__in">
+      <h1><span lang="ja"><span class="ln" aria-label="搭乗口は"><i>搭</i><i>乗</i><i>口</i><i>は</i></span><b class="ln" aria-label="まだ言えません"><i>ま</i><i>だ</i><i>言</i><i>え</i><i>ま</i><i>せ</i><i>ん</i></b></span><span lang="en"><span class="ln" aria-label="GATE TO BE"><i>G</i><i>A</i><i>T</i><i>E</i> <i>T</i><i>O</i> <i>B</i><i>E</i></span><b class="ln" aria-label="ANNOUNCED"><i>A</i><i>N</i><i>N</i><i>O</i><i>U</i><i>N</i><i>C</i><i>E</i><i>D</i></b></span></h1>
+      <p class="catch"><span lang="ja">あなたは空港の売店係です。搭乗口はもう分かっています。お客さんには、まだ言っていません。</span><span lang="en">You run the shops at an airport. You already know which gate the flight leaves from. The passengers don't.</span></p>
+      <table class="dep">
+        <tr><th><span lang="ja">行き先</span><span lang="en">To</span></th><th><span lang="ja">料金</span><span lang="en">Fare</span></th><th><span lang="ja">備考</span><span lang="en">Remarks</span></th></tr>
+        <tr><td><span lang="ja">体験版(3日間)</span><span lang="en">Demo (3 days)</span></td><td><span lang="ja">無料</span><span lang="en">Free</span></td><td class="y"><span class="pre"><span lang="ja">1/6 18時から</span><span lang="en">Jan 6, 09:00 UTC</span></span><span class="post"><span lang="ja">ご搭乗案内中</span><span lang="en">Boarding</span></span></td></tr>
+        <tr><td><span lang="ja">製品版(6日間+通し勤務)</span><span lang="en">Full game (6 days + run)</span></td><td>$2.99</td><td class="y"><span class="pre"><span lang="ja">1/6 18時から</span><span lang="en">Jan 6, 09:00 UTC</span></span><span class="post"><span lang="ja">ご搭乗案内中</span><span lang="en">Boarding</span></span></td></tr>
+      </table>
+      <div class="btns" data-meta-below>
+        <a class="btn post" href="https://pay-k.itch.io/gate-to-be-announced"><span lang="ja">無料体験版を遊ぶ</span><span lang="en">Play the free demo</span></a>
+        <a class="btn btn--buy post" href="https://pay-k.itch.io/gate-to-be-announced/purchase"><span lang="ja">製品版を買う</span><span lang="en">Buy the full game</span> $2.99</a>
+        <span class="btn btn--soon pre"><span lang="ja">1月6日 18時に発売</span><span lang="en">Out January 6</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block about">
+    <div class="wrap">
+      <p><span lang="ja">黙っているあいだ、お客さんはコーヒーや香水やおみやげを買い続けます。搭乗口を発表すると、全員が買い物をやめて走り出します。荷物の多い人ほど足が遅くなります。</span><span lang="en">As long as you keep quiet, they buy coffee, perfume and gifts. Once you announce the gate, all of them drop what they are doing and run. The people carrying the most bags are the slowest.</span></p>
+      <p><span lang="ja">発表が遅すぎると、乗り遅れが出ます。1人置いていくごとに、その便の売上が1割減ります。10人で0円です。</span><span lang="en">If you wait too long, somebody misses the flight. Each person left behind takes 10% off that flight's sales, so ten of them wipe it out.</span></p>
+    </div>
+  </section>
+
+  <section class="block feat">
+    <div class="wrap">
+      <h2><span lang="ja">遊び方</span><span lang="en">How it plays</span></h2>
+      <ul>
+        <li><h3><span lang="ja">店の並びを決める</span><span lang="en">Place the shops</span></h3><p><span lang="ja">コーヒー、トイレ、香水、せんべい、みやげの店を並べます。お客さんが回る順番は決まっています。</span><span lang="en">Coffee, toilets, perfume, crackers and gifts. Passengers visit them in a fixed order.</span></p></li>
+        <li><h3><span lang="ja">館内放送は1日3回</span><span lang="en">Three PA calls a day</span></h3><p><span lang="ja">店にお客さんを呼ぶか、走る人を急がせるために残しておくか選びます。</span><span lang="en">Pull people into a shop, or keep the calls to hurry a late crowd.</span></p></li>
+        <li><h3><span lang="ja">霧を読む</span><span lang="en">Read the fog</span></h3><p><span lang="ja">出発が延びると、買い物の時間が18分増えます。延びる確率は発着板に出ます。</span><span lang="en">A delay means 18 more minutes of shopping. The odds are on the board.</span></p></li>
+        <li><h3><span lang="ja">扉を10分待たせる</span><span lang="en">Hold the door</span></h3><p><span lang="ja">どうしても間に合わない時の手段です。その便の売上の3割がかかります。</span><span lang="en">Ten more minutes when nothing else works. It costs 30% of the flight.</span></p></li>
+        <li><h3><span lang="ja">製品版は6日間と終幕</span><span lang="en">Six days in the full game</span></h3><p><span lang="ja">体験版の3日間の後に、残りの3日間と終幕があります。</span><span lang="en">Three more days after the demo, and an ending.</span></p></li>
+        <li><h3><span lang="ja">七日間の通し勤務</span><span lang="en">A seven-day run</span></h3><p><span lang="ja">製品版だけの勤務です。ここにしか出ない建物が4つあります。始末書が2枚たまると終わりです。</span><span lang="en">Only in the full game, with four extra terminals. Two written warnings end it.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block shots" id="shots">
+    <div class="wrap">
+      <h2><span lang="ja">ゲームの画面</span><span lang="en">Screenshots</span></h2>
+      <div class="row">
+        <figure><img src="img/shot-1.jpg" alt="2つの便を同時に抱える日" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">2つの便を同時に抱える日</span><span lang="en">A day with two flights at once</span></figcaption></figure>
+        <figure><img src="img/shot-2.jpg" alt="開店前に店を並べる" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">開店前に店を並べる</span><span lang="en">Placing shops before opening</span></figcaption></figure>
+        <figure><img src="img/shot-5.jpg" alt="発表が遅れて、全員が走る" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">発表が遅れて、全員が走る</span><span lang="en">A late call, and everyone runs</span></figcaption></figure>
+        <figure><img src="img/shot-7.jpg" alt="通し勤務だけの二股の建物" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">通し勤務だけの二股の建物</span><span lang="en">A forked terminal, only in the seven-day run</span></figcaption></figure>
+      </div>
+      <div class="video post"><span lang="ja"><iframe src="https://www.youtube-nocookie.com/embed/WOpiQVO6NkU" title="搭乗口はまだ言えません 紹介映像" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></span><span lang="en"><iframe src="https://www.youtube-nocookie.com/embed/yZ4i1CJ1AV8" title="Gate To Be Announced trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></span></div>
+    </div>
+  </section>
+
+  <section class="block spec">
+    <div class="wrap row">
+      <div>
+        <h2><span lang="ja">作品情報</span><span lang="en">Game info</span></h2>
+        <dl>
+          <dt><span lang="ja">ジャンル</span><span lang="en">Genre</span></dt><dd><span lang="ja">マネジメント(1人用)</span><span lang="en">Management, single player</span></dd>
+          <dt><span lang="ja">操作</span><span lang="en">Controls</span></dt><dd><span lang="ja">マウス・タッチ・キーボード</span><span lang="en">Mouse, touch, keyboard</span></dd>
+          <dt><span lang="ja">遊べる所</span><span lang="en">Platform</span></dt><dd><span lang="ja">体験版はブラウザ(PC・スマホ)。製品版はダウンロードして、ブラウザで開きます</span><span lang="en">The demo runs in your browser on PC or phone. The full game is a download that opens in your browser</span></dd>
+          <dt><span lang="ja">価格</span><span lang="en">Price</span></dt><dd><span lang="ja">体験版 無料 / 製品版 $2.99</span><span lang="en">Free demo / Full game $2.99</span></dd>
+          <dt><span lang="ja">言語</span><span lang="en">Languages</span></dt><dd>日本語 / English</dd>
+          <dt><span lang="ja">発売日</span><span lang="en">Released</span></dt><dd>2027.01.06</dd>
+          <dt><span lang="ja">生成AI</span><span lang="en">Generative AI</span></dt><dd><span lang="ja">プログラムと文章は Claude(Anthropic)で作りました。空港の絵と効果音は、そのプログラムで作っています。曲は Google Gemini で作り、手を入れています</span><span lang="en">Code and text were written with Claude (Anthropic). The airport and the sound effects are generated by that code. The music was made with Google Gemini and then edited</span></dd>
+          <dt><span lang="ja">制作</span><span lang="en">Made by</span></dt><dd>PAY</dd>
+        </dl>
+      </div>
+      <div class="embed post">
+        <h2><span lang="ja">itch.io で遊ぶ</span><span lang="en">Play on itch.io</span></h2>
+        <iframe src="https://itch.io/embed/5860460?linkback=true" title="itch.io" loading="lazy"></iframe>
+        <p><span lang="ja">体験版(最初の3日間)は、ブラウザで無料で遊べます。</span><span lang="en">The demo, the first three days, is free to play in your browser.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -6,6 +6,8 @@
 (function () {
   var MIN = "Shippori Mincho B1", DELA = "Dela Gothic One", DOT = "DotGothic16";
   window.PAY_SPINES = {
+    "gate-to-be-announced": { ink: "#121214", h: 410, font: ["BIZ UDPGothic", 700, 21], w: 97, key: "#121214", face: { ink: "#ffc917", size: 12, en: 12, at: "top:11%", ja: "搭乗口は\nまだ言えません" } },
+    "let-others-wage-war": { ink: "#ffe2a0", h: 392, font: [MIN, 800, 27], w: 93, glow: 1, key: "#7a1a26", face: { ink: "#ffe2a0", size: 13.5, en: 12, at: "top:10%", glow: 1, ja: "戦争は\n他家に任せよ" } },
     "abyss-graft": { ink: "#9fe9f5", h: 404, font: ["Zen Antique", "", 27], w: 95, glow: 1, key: "#0d5c70", face: { ink: "#9fe9f5", size: 11.5, at: "bottom:6%", ja: "アビス・\nグラフト" } },
     "clockwork-republic": { ink: "#f0cf86", h: 416, font: [MIN, 800, 30], w: 100, glow: 1, key: "#7a5410", face: { ink: "#f6d894", size: 14, at: "bottom:7%", ja: "歯車の\n共和国" } },
     "sink-or-swindle": { ink: "#2c1509", h: 380, font: [MIN, 800, 29], w: 92, key: "#7a2a1d", face: { ink: "#2c1509", size: 13, en: 9.8, at: "top:3%" } },
