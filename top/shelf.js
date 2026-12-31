@@ -23,7 +23,7 @@
     if (g.onSale && g.sale.salePrice) return '<span class="tag tag--sale">' + esc(g.sale.salePrice) + "</span>";
     if (g.launch && !g.launched) {
       var d = new Date(Date.parse(g.launch.at) + 324e5), M = d.getUTCMonth(), D = d.getUTCDate();
-      return '<span class="tag">' + two((M + 1) + "/" + D + "<br>発売", "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[M] + "<br>" + D) + "</span>";
+      return '<span class="tag">' + two((M + 1) + "/" + D + (free(g.launch.then || {}) ? "<br>公開" : "<br>発売"), "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[M] + "<br>" + D) + "</span>";
     }
     var p = (g.priceShort || (g.featured && g.featured.priceShort) || {}).ja || (/\$[\d.]+/.exec((g.price || {}).ja) || [""])[0];
     return p ? '<span class="tag">' + esc(p.replace(/\(.*/, "")) + "</span>" : "";
@@ -62,8 +62,10 @@
     });
   }
   function layout() {
-    var w = document.documentElement.clientWidth, r = w >= 1240 ? 1 : w >= 900 ? 2 : w >= 720 ? 3 : 0;
-    var z = r === 1 ? Math.min(1.3, w < 1280 ? .96 + (w - 1240) / 40 * .04 : 1 + (w - 1280) / 480 * .3) : .86;
+    var w = document.documentElement.clientWidth;
+    // 1段に並べるのは、開いた箱と説明(約300px)を置いても背表紙が入りきる時だけ。作品が増えたら自動で2段になる
+    var fit = (w - 362) / (305 + 50 * (G.length - 1)), r = w >= 1240 && fit >= .94 ? 1 : w >= 900 ? 2 : w >= 720 ? 3 : 0;
+    var z = r === 1 ? Math.min(1.3, w < 1280 ? .96 + (w - 1240) / 40 * .04 : 1 + (w - 1280) / 480 * .3, fit) : .86;
     // 背の低い画面(ノートPC・横向きスマホ)では、棚が1画面に収まる高さにする
     if (r) z = Math.max(.8, Math.min(z, (window.innerHeight - 60) / 440));
     list.style.setProperty("--z", z.toFixed(3));

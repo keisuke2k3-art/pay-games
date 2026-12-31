@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>戦争は他家に任せよ Let Others Wage War | PAY</title>
+<meta name="description" content="結婚と相続だけで、15世紀の欧州の半分を受け継ぐ無料の戦略ゲーム。子どもを他家へ嫁がせ、縁がその家の守りを上回ると領地をまるごと受け継ぎます。1局は10分ほど。ブラウザで遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="戦争は他家に任せよ / Let Others Wage War">
+<meta property="og:description" content="軍隊はありません。子どもはいます。結婚と相続だけで欧州の半分を受け継ぐ、無料の戦略ゲーム。">
+<meta property="og:image" content="https://keisuke2k3-art.github.io/pay-games/games/let-others-wage-war/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://keisuke2k3-art.github.io/pay-games/games/let-others-wage-war/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%235b1220'/><path d='M24 22h52v30q0 22-26 32Q24 74 24 52Z' fill='%23e3b64a'/><path d='M30 62 44 40l8 12 6-8 12 18Z' fill='%23271016'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../games.js"></script>
+<script src="../../site.js"></script>
+<script>
+/* 公開の前後で表示を切り替える(games.js の launch.at を過ぎると html に launched が付く) */
+(function () {
+  var g = (window.PAY_GAMES || []).filter(function (x) { return x.slug === "let-others-wage-war"; })[0];
+  if (g && g.launched) document.documentElement.classList.add("launched");
+})();
+</script>
+<style>
+/* 石壁の大広間。幕の赤、額の金 */
+:root {
+  --bg: #1c1d24; --text: #efe6d6; --gold: #e9bf58; --wine: #7a1a26; --rule: #6d5a34;
+  --pay-bg: var(--bg); --pay-fg: var(--text); --pay-line: color-mix(in srgb, var(--text) 18%, transparent);
+  --pay-accent: var(--gold); --pay-bar-bg: color-mix(in srgb, var(--bg) 88%, transparent); --pay-bar-fg: var(--text); --pay-bar-bg-solid: var(--bg);
+}
+html { background: var(--bg); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { text-wrap: balance; }
+.block { padding: 0 0 80px; }
+.about p { max-width: 36em; margin: 0 0 18px; font-size: 17px; }
+.feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; }
+.feat li { padding: 20px 0; border-top: 2px solid var(--rule); }
+.feat h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.5; }
+.feat p { margin: 0; }
+.shots .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 20px; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { font-size: 14px; padding-top: 8px; }
+.video { margin-top: 32px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+.spec .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+dt, dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--pay-line); }
+dt { padding-right: 24px; font-weight: 700; }
+.embed iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; }
+.embed p { font-size: 14px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 18px; line-height: 1.3; padding: 15px 26px; }
+.btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 860px) { .hero__in, .spec .row { grid-template-columns: minmax(0, 1fr) !important; } }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.85 "Zen Kaku Gothic New", "Noto Sans JP", "Yu Gothic", sans-serif; }
+h1, h2, h3 { font-family: "Shippori Mincho B1", "Yu Mincho", serif; }
+h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 20px; color: var(--gold); }
+.hero { background: var(--wine); padding: calc(92px + env(safe-area-inset-top, 0px)) 20px 0; margin-bottom: 72px; }
+.hero__in { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: center; }
+.hero h1 { margin: 0 0 22px; font-weight: 800; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.25; color: #ffe2a0; }
+.hero .catch { margin: 0 0 28px; font-size: clamp(17px, 1.9vw, 20px); max-width: 24em; }
+.hero .cover { display: block; width: 100%; height: auto; }
+.hero .kin { display: block; width: 100%; max-width: 1080px; height: auto; margin: 44px auto 0; }
+.hero .cap { max-width: 1080px; margin: 0 auto; padding: 10px 0 18px; font-size: 14px; }
+.btn { background: var(--gold); color: #2a0f12; }
+.btn--soon { background: none; color: var(--text); box-shadow: inset 0 0 0 2px var(--gold); }
+
+/* 公開前(.pre)と公開後(.post)の出し分け */
+.post { display: none !important; }
+html.launched .pre { display: none !important; }
+html.launched .post { display: revert !important; }
+html.launched a.btn.post { display: inline-block !important; }
+</style>
+<script type="application/ld+json" id="ld-game">{"@context":"https://schema.org","@type":"VideoGame","name":"戦争は他家に任せよ(Let Others Wage War)","alternateName":"Let Others Wage War","url":"https://keisuke2k3-art.github.io/pay-games/games/let-others-wage-war/","description":"結婚と相続だけで、15世紀の欧州の半分を受け継ぐ無料の戦略ゲーム。子どもを他家へ嫁がせ、縁がその家の守りを上回ると領地をまるごと受け継ぎます。1局は10分ほど。ブラウザで遊べます。","image":"https://keisuke2k3-art.github.io/pay-games/games/let-others-wage-war/img/cover.jpg","genre":["ストラテジー","Strategy"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any (web browser)","inLanguage":["ja","en"],"datePublished":"2027-01-01","author":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"publisher":{"@type":"Person","name":"PAY","url":"https://keisuke2k3-art.github.io/pay-games/"},"isAccessibleForFree":true,"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","availabilityStarts":"2027-01-01T18:00:00+09:00","url":"https://pay-k.itch.io/let-others-wage-war"}],"sameAs":["https://pay-k.itch.io/let-others-wage-war"]}</script>
+</head>
+<body data-game="let-others-wage-war">
+
+<main>
+  <section class="hero">
+    <div class="hero__in">
+      <div>
+        <h1><span lang="ja">戦争は<br>他家に任せよ</span><span lang="en">Let Others<br>Wage War</span></h1>
+        <p class="catch"><span lang="ja">軍隊はありません。子どもはいます。結婚と相続だけで、欧州の半分を受け継ぐ戦略ゲームです。</span><span lang="en">You have no army. You have children. Take half of Europe with weddings and inheritances.</span></p>
+        <div class="btns" data-meta-below>
+          <span class="btn btn--soon pre"><span lang="ja">1月1日 18時に公開(無料)</span><span lang="en">Free on January 1, 09:00 UTC</span></span>
+          <a class="btn post" href="https://pay-k.itch.io/let-others-wage-war"><span lang="ja">無料で遊ぶ</span><span lang="en">Play free</span></a>
+        </div>
+      </div>
+      <img class="cover" src="img/cover.jpg" alt="石壁の大広間に、当主の肖像が3枚掛かっている" width="1200" height="952">
+    </div>
+    <img class="kin" src="img/shot-4.jpg" alt="4世代の当主の肖像。世代が進むほど、あごが伸びている" width="1440" height="698">
+    <p class="cap"><span lang="ja">いとこ婚をくり返した家の4世代。</span><span lang="en">Four generations of a house that kept marrying cousins.</span></p>
+  </section>
+
+  <section class="block about">
+    <div class="wrap">
+      <p><span lang="ja">15世紀の欧州。八つの家が、四十の領地を分け合っています。あなたの家は、その中の小さな一軒です。</span><span lang="en">Europe, the fifteenth century. Eight houses share forty lands, and yours is one of the small ones.</span></p>
+      <p><span lang="ja">子どもを他家に嫁がせると、その家との縁ができます。縁がその家の守りを上回ると、領地をまるごと受け継ぎます。その家が他家と結んでいた縁もあなたのものになるので、続けて次の家も落ちることがあります。</span><span lang="en">Marry a child into another house and you gain ties there. When your ties outnumber that house's defense, you inherit all of its land. You also inherit its ties to other houses, which may be enough to bring down the next one.</span></p>
+      <p><span lang="ja">ほかの家も、あなたに同じことをしてきます。子どもを嫁がせるほど、家に残る跡継ぎは減ります。</span><span lang="en">The other houses are doing the same to you. Every child you send away is one fewer heir at home.</span></p>
+    </div>
+  </section>
+
+  <section class="block feat">
+    <div class="wrap">
+      <h2><span lang="ja">遊び方</span><span lang="en">How it plays</span></h2>
+      <ul>
+        <li><h3><span lang="ja">決める前に結果が分かる</span><span lang="en">See the result first</span></h3><p><span lang="ja">誰をどこへ嫁がせると何が起きるか、地図の札に先に出ます。</span><span lang="en">The tags on the map show what each marriage will do before you commit.</span></p></li>
+        <li><h3><span lang="ja">十世代で領地20</span><span lang="en">20 lands in ten generations</span></h3><p><span lang="ja">先に半分を取れば勝ちです。1局は10分ほどで終わります。</span><span lang="en">Hold half of the map to win. A game takes about ten minutes.</span></p></li>
+        <li><h3><span lang="ja">顔は遺伝する</span><span lang="en">Faces are inherited</span></h3><p><span lang="ja">髪も鼻もあごも、親から受け継ぎます。いとこ婚は他家からの縁を1つ消せますが、続けると肖像画に出ます。</span><span lang="en">Hair, noses and jaws come from the parents. Marrying cousins cancels a rival's tie, but it shows in the portraits.</span></p></li>
+        <li><h3><span lang="ja">毎回ちがう事情</span><span lang="en">A different game each time</span></h3><p><span lang="ja">始める家は6つ、時代は4つ、出来事は12種類。全員が同じ盤で遊べる「今日の盤」もあります。</span><span lang="en">Six starting houses, four eras, twelve events, and a daily board that is the same for everyone.</span></p></li>
+        <li><h3><span lang="ja">年代記が残る</span><span lang="en">Your family chronicle</span></h3><p><span lang="ja">一局が終わると、あなたの家の歴史が題名つきの一枚絵になります。画像で保存できます。</span><span lang="en">Each game ends with an illustrated chronicle with its own title. You can save it as a picture.</span></p></li>
+        <li><h3><span lang="ja">練習は4つだけ</span><span lang="en">Four short lessons</span></h3><p><span lang="ja">規則は、実際に手を動かす短い練習で覚えられます。</span><span lang="en">Short practice boards teach the rules as you play.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block shots" id="shots">
+    <div class="wrap">
+      <h2><span lang="ja">ゲームの画面</span><span lang="en">Screenshots</span></h2>
+      <div class="row">
+        <figure><img src="img/shot-1.jpg" alt="地図で縁談を決める" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">地図で縁談を決める</span><span lang="en">Arranging marriages on the map</span></figcaption></figure>
+        <figure><img src="img/shot-3.jpg" alt="縁が連鎖して、家が続けて落ちる" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">縁が連鎖して、家が続けて落ちる</span><span lang="en">One inheritance sets off the next</span></figcaption></figure>
+        <figure><img src="img/shot-2.jpg" alt="他家が抱えていた縁も引き受ける" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">他家が抱えていた縁も引き受ける</span><span lang="en">You take on the ties of a house too</span></figcaption></figure>
+        <figure><img src="img/shot-5.jpg" alt="終局に残る年代記" width="1440" height="698" loading="lazy"><figcaption><span lang="ja">終局に残る年代記</span><span lang="en">The chronicle at the end</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block spec">
+    <div class="wrap row">
+      <div>
+        <h2><span lang="ja">作品情報</span><span lang="en">Game info</span></h2>
+        <dl>
+          <dt><span lang="ja">ジャンル</span><span lang="en">Genre</span></dt><dd><span lang="ja">ストラテジー(1人用)</span><span lang="en">Strategy, single player</span></dd>
+          <dt><span lang="ja">操作</span><span lang="en">Controls</span></dt><dd><span lang="ja">マウス・タッチ・キーボード</span><span lang="en">Mouse, touch, keyboard</span></dd>
+          <dt><span lang="ja">遊べる所</span><span lang="en">Platform</span></dt><dd><span lang="ja">ブラウザ(PC・スマホ)。ネットなしで動くダウンロード版もあります</span><span lang="en">Browser on PC or phone. An offline download is also available</span></dd>
+          <dt><span lang="ja">価格</span><span lang="en">Price</span></dt><dd><span lang="ja">無料</span><span lang="en">Free</span></dd>
+          <dt><span lang="ja">言語</span><span lang="en">Languages</span></dt><dd>日本語 / English</dd>
+          <dt><span lang="ja">公開日</span><span lang="en">Released</span></dt><dd>2027.01.01</dd>
+          <dt><span lang="ja">生成AI</span><span lang="en">Generative AI</span></dt><dd><span lang="ja">プログラムと文章は Claude(Anthropic)、出来事の挿絵・表紙の背景・曲は Google Gemini で作り、手を入れています。肖像画と地図と効果音は、プログラムで作っています</span><span lang="en">Code and text were written with Claude (Anthropic). Event pictures, the title background and the music were made with Google Gemini and then edited. Portraits, the map and sound effects are generated by the code</span></dd>
+          <dt><span lang="ja">制作</span><span lang="en">Made by</span></dt><dd>PAY</dd>
+        </dl>
+      </div>
+      <div class="embed post">
+        <h2><span lang="ja">itch.io で遊ぶ</span><span lang="en">Play on itch.io</span></h2>
+        <iframe src="https://itch.io/embed/5860431?linkback=true&amp;dark=true" title="itch.io" loading="lazy"></iframe>
+        <p><span lang="ja">全部無料です。ブラウザでそのまま遊べます。</span><span lang="en">The whole game is free and runs in your browser.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

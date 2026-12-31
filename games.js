@@ -14,6 +14,75 @@
    ========================================================= */
 window.PAY_GAMES = [
   {
+    slug: "gate-to-be-announced",
+    short: { ja: "搭乗口はまだ言えません", en: "Gate To Be Announced" },
+    itch: "https://keisuke2k3-art.github.io/pay-games/games/gate-to-be-announced/#shots",   // 発売前は itch のページがまだ開かないので、作品ページの画面写真へ。発売と同時に then の itch に替わる
+    itchId: 5860460,
+    play: { ja: "ゲームの画面を見る", en: "See screenshots" },
+    released: "2027-01-06",
+    status: { ja: "1/6 発売", en: "Out Jan 6" },
+    title: { ja: "搭乗口はまだ言えません(Gate To Be Announced)", en: "Gate To Be Announced" },
+    tagline: {
+      ja: "搭乗口を発表するのを遅らせるほど、空港の売店は儲かる。遅すぎると、お客さんが飛行機に乗り遅れる。",
+      en: "Keep passengers shopping until the last possible minute, then announce the gate and watch them run."
+    },
+    genre: { ja: "空港の売店マネジメント", en: "Airport shop management" },
+    cover: "https://keisuke2k3-art.github.io/pay-games/games/gate-to-be-announced/img/cover.jpg",
+    accent: "#FFC917",
+    price: { ja: "体験版 無料 / 製品版 $2.99(1/6 発売)", en: "Free demo / Full game $2.99 (out Jan 6)" },
+    tags: [{ ja: "売店を並べて買わせる", en: "Place shops, sell more" }, { ja: "発表は1便に1回", en: "One call per flight" }, { ja: "PC・スマホ対応", en: "PC and phone" }],
+    launch: {
+      at: "2027-01-06T18:00:00+09:00",
+      then: {
+        itch: "https://pay-k.itch.io/gate-to-be-announced",
+        buy: "https://pay-k.itch.io/gate-to-be-announced/purchase",
+        play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" },
+        priceShort: { ja: "$2.99", en: "$2.99" },
+        status: { ja: "製品版 販売中", en: "Full game on sale" },
+        price: { ja: "体験版 無料 / 製品版 $2.99", en: "Free demo / Full game $2.99" },
+        featured: {                                  // 発売と同時に注目作にする(1/22 にアビス・グラフトへ移る)
+          bar: { ja: "空港の売店マネジメント", en: "Airport shop management" },
+          priceShort: { ja: "$2.99", en: "$2.99" },
+          label: { ja: "新作", en: "New release" },
+          points: [
+            { ja: "売店を並べて買わせる", en: "Place shops, sell more" },
+            { ja: "1人置いていくと売上1割減", en: "Each person left costs 10%" },
+            { ja: "PC・スマホ対応", en: "PC and phone" }
+          ],
+          play: { ja: "無料体験版を遊ぶ", en: "Play the free demo" }
+        }
+      }
+    }
+  },
+  {
+    slug: "let-others-wage-war",
+    short: { ja: "戦争は他家に任せよ", en: "Let Others Wage War" },
+    itch: "https://keisuke2k3-art.github.io/pay-games/games/let-others-wage-war/#shots",    // 公開前は作品ページの画面写真へ。公開と同時に then の itch に替わる
+    itchId: 5860431,
+    play: { ja: "ゲームの画面を見る", en: "See screenshots" },
+    released: "2027-01-01",
+    status: { ja: "1/1 公開", en: "Out Jan 1" },
+    title: { ja: "戦争は他家に任せよ(Let Others Wage War)", en: "Let Others Wage War" },
+    tagline: {
+      ja: "軍隊はありません。子どもはいます。結婚と相続だけで、欧州の半分を受け継ぐ。",
+      en: "You have no army. You have children. Take half of Europe with weddings and inheritances."
+    },
+    genre: { ja: "結婚と相続の戦略", en: "Marriage and inheritance strategy" },
+    cover: "https://keisuke2k3-art.github.io/pay-games/games/let-others-wage-war/img/cover.jpg",
+    accent: "#7A1A26",
+    price: { ja: "無料(1/1 公開)", en: "Free (out Jan 1)" },
+    tags: [{ ja: "1局 約10分", en: "About 10 min a game" }, { ja: "顔が遺伝する", en: "Faces are inherited" }, { ja: "PC・スマホ対応", en: "PC and phone" }],
+    launch: {
+      at: "2027-01-01T18:00:00+09:00",
+      then: {
+        itch: "https://pay-k.itch.io/let-others-wage-war",
+        play: { ja: "無料で遊ぶ", en: "Play free" },
+        status: { ja: "公開中", en: "Released" },
+        price: { ja: "無料", en: "Free" }
+      }
+    }
+  },
+  {
     slug: "abyss-graft",
     short: { ja: "アビス・グラフト", en: "ABYSS GRAFT" },
     itch: "https://pay-k.itch.io/abyss-graft",
